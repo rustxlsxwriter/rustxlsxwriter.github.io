@@ -175,12 +175,48 @@
                     <main>
                         <h1 id="release-notes"><a class="header" href="#release-notes">Release Notes</a></h1>
 <p>This section show the feature additions, changes and bug fixes in rust_xlsxwriter.</p>
+<h2 id="01050---2026-11-29"><a class="header" href="#01050---2026-11-29">[0.105.0] - 2026-11-29</a></h2>
+<h3 id="fixed"><a class="header" href="#fixed">Fixed</a></h3>
+<ul>
+<li>
+<p>Improved [<code>Worksheet::autofit()</code>] performance for worksheets with sparse data.
+See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/226">Issue #226</a>.</p>
+</li>
+<li>
+<p>Reduced string allocations when applying autofilter list filters. See
+<a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/227">Issue #227</a>.</p>
+</li>
+<li>
+<p>Fixed missing row outline levels from [<code>Worksheet::group_rows()</code>] in constant
+and low memory modes. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/228">Issue #228</a>.</p>
+</li>
+<li>
+<p>Fixed [<code>ShapeFont::set_strikethrough()</code>] and
+[<code>ChartFont::set_strikethrough()</code>] which had no effect. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/228">Issue #228</a>.</p>
+</li>
+<li>
+<p>Fixed fractional font sizes in [<code>ShapeFont::set_size()</code>] and
+[<code>ChartFont::set_size()</code>] which could be written as non-integer values. See
+<a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/228">Issue #228</a>.</p>
+</li>
+<li>
+<p>Fixed several [<code>ConditionalFormatIconSet</code>] options that were ignored or
+written incorrectly for Excel 2010+ icon sets (3 Stars, 3 Triangles, 5 Boxes
+and custom icons): reversed icons, icons only, "&gt;" rules, and Lowest/Automatic
+rule types.</p>
+</li>
+<li>
+<p>Fixed and issue where strings that looked like rich string XML, such as
+<code>&lt;r&gt;abc&lt;/r&gt;</code>, were written unescaped and caused a corrupt file. See
+<a href="https://github.com/jmcnamara/XlsxWriter/issues/1233">XlsxWriter Issue #1233</a>.</p>
+</li>
+</ul>
 <h2 id="01040---2026-11-22"><a class="header" href="#01040---2026-11-22">[0.104.0] - 2026-11-22</a></h2>
 <h3 id="added"><a class="header" href="#added">Added</a></h3>
 <ul>
 <li>
 <p>Added support for custom ribbon UI XML files via the
-<code>Workbook::add_custom_ui()</code> method. See the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/custom_ui/index.html">Working with Custom UI</a> docs.</p>
+[<code>Workbook::add_custom_ui()</code>] method. See the <a href="crate::custom_ui">Working with Custom UI</a> docs.</p>
 <img src="https://rustxlsxwriter.github.io/images/app_custom_ui.png">
 </li>
 </ul>
@@ -188,8 +224,8 @@
 <h3 id="added-1"><a class="header" href="#added-1">Added</a></h3>
 <ul>
 <li>
-<p>Added support for worksheet pivot tables via the <code>PivotTable</code> struct and the
-<code>Worksheet::add_pivot_table()</code> method. Pivot tables can have row, column,
+<p>Added support for worksheet pivot tables via the [<code>PivotTable</code>] struct and the
+[<code>Worksheet::add_pivot_table()</code>] method. Pivot tables can have row, column,
 filter and value fields, and can set value field functions, names and number
 formats, as well as the pivot table style, layout and grand totals. See
 <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/53">Feature Request #53</a>.</p>
@@ -198,13 +234,13 @@ formats, as well as the pivot table style, layout and grand totals. See
 pivot table from the source data when the file is opened. As a result,
 applications that don't refresh pivot tables on load will show an empty pivot
 table, and Excel will ask the user to save the file when it is closed, even if
-no changes were made. See the <code>PivotTable</code> "Limitations" docs for details.</p>
+no changes were made. See the [<code>PivotTable</code>] "Limitations" docs for details.</p>
 </li>
 </ul>
 <h3 id="changed"><a class="header" href="#changed">Changed</a></h3>
 <ul>
 <li>
-<p><strong>Breaking change</strong>: The <code>XlsxError</code> enum is now marked as
+<p><strong>Breaking change</strong>: The [<code>XlsxError</code>] enum is now marked as
 <code>#[non_exhaustive]</code>, so code that matches on it will need a wildcard arm. This
 allows new error variants (like in this release) to be added in future
 releases without further breaking changes.</p>
@@ -213,7 +249,7 @@ releases without further breaking changes.</p>
 <p>Updated the optional <code>jiff</code> dependency to v1.0. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/pull/222">PR #222</a>.</p>
 </li>
 </ul>
-<h3 id="fixed"><a class="header" href="#fixed">Fixed</a></h3>
+<h3 id="fixed-1"><a class="header" href="#fixed-1">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed the escaping of control characters in XML attributes (these are possible
@@ -235,7 +271,7 @@ rich strings, notes, headers, autofilters and document properties.
 See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/217">Issue #217</a>.</p>
 </li>
 <li>
-<p>Fixed an error in the the <code>IgnoreError::TwoDigitTextYear</code> attribute name. See
+<p>Fixed an error in the the [<code>IgnoreError::TwoDigitTextYear</code>] attribute name. See
 <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/218">Issue #218</a>.</p>
 </li>
 <li>
@@ -248,17 +284,17 @@ later.</p>
 hidden flags could be duplicated or omitted. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/219">Issue #219</a>.</p>
 </li>
 <li>
-<p>Fixed an issue where a failed <code>Workbook::save()</code> left an empty file, or
+<p>Fixed an issue where a failed [<code>Workbook::save()</code>] left an empty file, or
 truncated an existing file. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/221">Issue #221</a>.</p>
 </li>
 </ul>
 <h2 id="01020---2026-10-29"><a class="header" href="#01020---2026-10-29">[0.102.0] - 2026-10-29</a></h2>
 <h3 id="added-2"><a class="header" href="#added-2">Added</a></h3>
 <ul>
-<li>Added <code>Workbook::set_tab_ratio()</code> to set the ratio between the worksheet tabs
+<li>Added [<code>Workbook::set_tab_ratio()</code>] to set the ratio between the worksheet tabs
 and the horizontal scroll bar.</li>
 </ul>
-<h3 id="fixed-1"><a class="header" href="#fixed-1">Fixed</a></h3>
+<h3 id="fixed-2"><a class="header" href="#fixed-2">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed conditional format rule priorities when a range is repeated after a
@@ -266,7 +302,7 @@ different range. The priorities now follow the order that the rules were
 added in. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/207">Issue #207</a>.</p>
 </li>
 <li>
-<p>Fixed an off by one error in <code>Worksheet::set_first_tab()</code>. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/208">Issue #208</a>.</p>
+<p>Fixed an off by one error in [<code>Worksheet::set_first_tab()</code>]. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/208">Issue #208</a>.</p>
 </li>
 <li>
 <p>Fixed in issue where a conditional format pattern fill without a background
@@ -298,8 +334,8 @@ added in the previous release to <code>XlsxError::TempFileError(PathBuf, std::io
 </ul>
 <h3 id="added-3"><a class="header" href="#added-3">Added</a></h3>
 <ul>
-<li>Also added <code>Error::source()</code> support for the <code>XlsxError::IoError</code>,
-<code>XlsxError::ZipError</code> and <code>XlsxError::PolarsError</code> variants. This allows the
+<li>Also added <code>Error::source()</code> support for the [<code>XlsxError::IoError</code>],
+[<code>XlsxError::ZipError</code>] and <code>XlsxError::PolarsError</code> variants. This allows the
 underlying cause, such as the <code>io::Error</code> in a <code>ZipError::Io</code> error, to be
 accessed via the standard error source chain.</li>
 </ul>
@@ -310,13 +346,13 @@ accessed via the standard error source chain.</li>
 <p><strong>Breaking change</strong>: The <code>Workbook::add_worksheet_with_constant_memory()</code> and
 <code>Workbook::add_worksheet_with_low_memory()</code> methods now return a <code>Result</code>
 instead of panicking if a temporary file can't be created, for example if the
-temporary directory isn't writable. A new <code>XlsxError::TempFileError</code> error was
+temporary directory isn't writable. A new [<code>XlsxError::TempFileError</code>] error was
 added for this. The tempfile is also only created when it is needed rather
 than when the worksheet is created, and standard worksheets no longer create
 one. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/195">Issue #195</a>.</p>
 </li>
 <li>
-<p>Updated the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/performance/index.html">Performance</a> docs with new benchmark results. The standard
+<p>Updated the <a href="crate::performance">Performance</a> docs with new benchmark results. The standard
 <code>rust_xlsxwriter</code> is <strong>now around 1.6 times faster than the C version</strong>,
 mainly due to performance improvements in the <code>zip</code> crate and its default
 zlib-rs backend.</p>
@@ -329,26 +365,26 @@ zlib-rs backend.</p>
 yanked upstream. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/205">Issue #205</a>.</p>
 </li>
 <li>
-<p>Added the <code>Workbook::set_zip_compression_level()</code> method to set the
+<p>Added the [<code>Workbook::set_zip_compression_level()</code>] method to set the
 compression level of the xlsx zip container in the range 1 to 9. The default
 level is 6. Lower levels are faster and higher levels produce smaller files.
-See the "Zip compression level" section of the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/performance/index.html">Performance</a> docs for a
+See the "Zip compression level" section of the <a href="crate::performance">Performance</a> docs for a
 comparison of the levels. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/197">Issue #197</a>.</p>
 </li>
 <li>
-<p>Added the <code>Workbook::set_calculation_mode()</code> method and <code>CalculationMode</code>
+<p>Added the [<code>Workbook::set_calculation_mode()</code>] method and [<code>CalculationMode</code>]
 enum to set the formula calculation mode of a workbook to <code>Automatic</code> (the
 default), <code>Manual</code> or <code>Partial</code>. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/206">Issue #206</a>.</p>
 <img src="https://rustxlsxwriter.github.io/images/workbook_set_calculation_mode.png">
 </li>
 <li>
-<p>Added the <code>Worksheet::set_hidden_zeroes()</code> method to hide zero values in
+<p>Added the [<code>Worksheet::set_hidden_zeroes()</code>] method to hide zero values in
 worksheet cells. This is the equivalent of turning off the Excel option "Show
 a zero in cells that have zero value". See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/201">Issue #201</a>.</p>
 <img src="https://rustxlsxwriter.github.io/images/worksheet_set_hidden_zeros.png">
 </li>
 </ul>
-<h3 id="fixed-2"><a class="header" href="#fixed-2">Fixed</a></h3>
+<h3 id="fixed-3"><a class="header" href="#fixed-3">Fixed</a></h3>
 <ul>
 <li>
 <p>Improved the performance of setting column properties for a large range of
@@ -369,7 +405,7 @@ notes when there were multiple authors.</p>
 under a large vertical merged range. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/200">Issue #200</a>.</p>
 </li>
 <li>
-<p>Fixed issue where <code>FilterCondition::add_custom_boolean_or()</code> only worked
+<p>Fixed issue where [<code>FilterCondition::add_custom_boolean_or()</code>] only worked
 correctly when it was in a certain position in the method chain.
 See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/202">Issue #202</a>.</p>
 </li>
@@ -380,7 +416,7 @@ See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/202">Issue #202
 default native Rust zlib-rs backend and is now around 1.2 times slower.</li>
 </ul>
 <h2 id="0991---2026-09-14"><a class="header" href="#0991---2026-09-14">[0.99.1] - 2026-09-14</a></h2>
-<h3 id="fixed-3"><a class="header" href="#fixed-3">Fixed</a></h3>
+<h3 id="fixed-4"><a class="header" href="#fixed-4">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where formatting wasn't applied to dynamic formulas.
@@ -391,21 +427,19 @@ See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/190">Issue #190
 <h3 id="changed-3"><a class="header" href="#changed-3">Changed</a></h3>
 <ul>
 <li><strong>Breaking change</strong>: Renamed error <code>XlsxError::TableNameReused</code> to
-<code>XlsxError::NameReused</code> to clarify that Table names and Defined names must be
+[<code>XlsxError::NameReused</code>] to clarify that Table names and Defined names must be
 unique to each other as well as within their own namespaces. Also added checks
 to ensure this. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/189">Issue #189</a>.</li>
 </ul>
-<h3 id="fixed-4"><a class="header" href="#fixed-4">Fixed</a></h3>
+<h3 id="fixed-5"><a class="header" href="#fixed-5">Fixed</a></h3>
 <ul>
 <li>
-<p>Fixed issue in <code>utility::quote_sheet_name()</code> to avoid incorrectly matching
+<p>Fixed issue in [<code>utility::quote_sheet_name()</code>] to avoid incorrectly matching
 names like <code>Q.1</code> as cell references. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/189">Issue #189</a>.</p>
 </li>
 <li>
-<p>Fixed issue where where worksheet level defined names with quotes like</p>
-</li>
-<li>
-<p><code>'Sheet 1'!Name</code> were not split correctly. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/189">Issue #189</a>.</p>
+<p>Fixed issue where where worksheet level defined names with quotes like
+<code>'Sheet 1'!Name</code> were not split correctly. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/189">Issue #189</a>.</p>
 </li>
 </ul>
 <h3 id="added-5"><a class="header" href="#added-5">Added</a></h3>
@@ -416,10 +450,10 @@ closely match Excel's requirements. See <a href="https://github.com/jmcnamara/ru
 </li>
 </ul>
 <h2 id="0982---2026-08-17"><a class="header" href="#0982---2026-08-17">[0.98.2] - 2026-08-17</a></h2>
-<h3 id="fixed-5"><a class="header" href="#fixed-5">Fixed</a></h3>
+<h3 id="fixed-6"><a class="header" href="#fixed-6">Fixed</a></h3>
 <ul>
 <li>
-<p>Fixed issue where an empty sheet or variable name in <code>Workbook::define_name()</code>
+<p>Fixed issue where an empty sheet or variable name in [<code>Workbook::define_name()</code>]
 created an invalid Excel file. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/186">Issue #186</a>.</p>
 </li>
 <li>
@@ -432,7 +466,7 @@ reading the image dimensions. See <a href="https://github.com/jmcnamara/rust_xls
 </li>
 </ul>
 <h2 id="0981---2026-08-15"><a class="header" href="#0981---2026-08-15">[0.98.1] - 2026-08-15</a></h2>
-<h3 id="fixed-6"><a class="header" href="#fixed-6">Fixed</a></h3>
+<h3 id="fixed-7"><a class="header" href="#fixed-7">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed an issue where sparklines and conditional formatting data bars on the
@@ -446,11 +480,11 @@ same worksheet caused an XML error. See <a href="https://github.com/jmcnamara/ru
 <a href="https://crates.io/crates/polars_excel_writer"><code>polars_excel_writer</code></a> crate.</li>
 </ul>
 <h2 id="0971---2026-08-05"><a class="header" href="#0971---2026-08-05">[0.97.1] - 2026-08-05</a></h2>
-<h3 id="fixed-7"><a class="header" href="#fixed-7">Fixed</a></h3>
+<h3 id="fixed-8"><a class="header" href="#fixed-8">Fixed</a></h3>
 <ul>
 <li>
-<p>Fixed issue where using <code>Worksheet::set_tab_color()</code> and
-<code>Worksheet::set_print_fit_to_pages()</code> on the same worksheet caused an invalid
+<p>Fixed issue where using [<code>Worksheet::set_tab_color()</code>] and
+[<code>Worksheet::set_print_fit_to_pages()</code>] on the same worksheet caused an invalid
 Excel file due to an XML element ordering issue. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/184">Issue #184</a>.</p>
 </li>
 </ul>
@@ -462,7 +496,7 @@ Excel file due to an XML element ordering issue. See <a href="https://github.com
 "large file" handling. This requires a MSRV of 1.88.0. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/183">Issue #183</a>.</p>
 </li>
 </ul>
-<h3 id="fixed-8"><a class="header" href="#fixed-8">Fixed</a></h3>
+<h3 id="fixed-9"><a class="header" href="#fixed-9">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where serializing a struct containing a map field returned an
@@ -486,7 +520,7 @@ panic.</p>
 <h3 id="added-8"><a class="header" href="#added-8">Added</a></h3>
 <ul>
 <li>
-<p>Dropped the <code>Seek</code> trait requirement from the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.save_to_writer"><code>Workbook::save_to_writer()</code></a>
+<p>Dropped the <code>Seek</code> trait requirement from the [<code>Workbook::save_to_writer()</code>]
 API which allows it to write to STDOUT, to buffers (without Cursor), and to
 other <code>Write</code> interfaces that don't support seek. This was achieved by
 moving to the <a href="https://crates.io/crates/zip"><code>zip.rs</code></a> stream API internally. See the discussion at
@@ -511,7 +545,7 @@ favour of the <code>zmij</code> feature/crate.</p>
 </li>
 </ul>
 <h2 id="0941---2026-05-06"><a class="header" href="#0941---2026-05-06">[0.94.1] - 2026-05-06</a></h2>
-<h3 id="fixed-9"><a class="header" href="#fixed-9">Fixed</a></h3>
+<h3 id="fixed-10"><a class="header" href="#fixed-10">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where escaped URLs were double escaped due to case-sensitivity.</p>
@@ -543,13 +577,13 @@ feature enabled, was to produce a file that looked like this:</p>
 <img src="https://rustxlsxwriter.github.io/images/worksheet_autofit_with_format2.png">
 </li>
 <li>
-<p>Added the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_autofit_max_row"><code>Worksheet::set_autofit_max_row()</code></a> method to limit the number of
-rows processed when applying <code>Worksheet::autofit()</code>. This is a performance
+<p>Added the [<code>Worksheet::set_autofit_max_row()</code>] method to limit the number of
+rows processed when applying [<code>Worksheet::autofit()</code>]. This is a performance
 workaround for autofitting large datasets where a value of 200-500 rows can be
 used to autofit the data in the visible row range of most users.</p>
 </li>
 <li>
-<p>Added the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_autofit_max_width"><code>Worksheet::set_autofit_max_width()</code></a> method to enable an upper
+<p>Added the [<code>Worksheet::set_autofit_max_width()</code>] method to enable an upper
 bound column width when autofitting long strings. This replaces the deprecated
 <code>Worksheet::autofit_to_max_width()</code> method.</p>
 </li>
@@ -557,10 +591,10 @@ bound column width when autofitting long strings. This replaces the deprecated
 <h3 id="deprecated-1"><a class="header" href="#deprecated-1">Deprecated</a></h3>
 <ul>
 <li>Deprecated the  <code>Worksheet::autofit_to_max_width()</code> method. It is replaced
-with <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_autofit_max_width"><code>Worksheet::set_autofit_max_width()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.autofit"><code>Worksheet::autofit()</code></a></li>
+with [<code>Worksheet::set_autofit_max_width()</code>] and [<code>Worksheet::autofit()</code>]</li>
 </ul>
 <h2 id="0924---2026-01-24"><a class="header" href="#0924---2026-01-24">[0.92.4] - 2026-01-24</a></h2>
-<h3 id="fixed-10"><a class="header" href="#fixed-10">Fixed</a></h3>
+<h3 id="fixed-11"><a class="header" href="#fixed-11">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where XML escape-like strings, such as <code>_x1234</code> were being doubly
@@ -577,10 +611,10 @@ escaped, inadvertently.</p>
 <li>Updated <code>zip</code> dependency to v7.0.</li>
 </ul>
 <h2 id="0923---2026-01-06"><a class="header" href="#0923---2026-01-06">[0.92.3] - 2026-01-06</a></h2>
-<h3 id="fixed-11"><a class="header" href="#fixed-11">Fixed</a></h3>
+<h3 id="fixed-12"><a class="header" href="#fixed-12">Fixed</a></h3>
 <ul>
 <li>
-<p>Fixed floating-point precision issue in <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.insert_image_fit_to_cell_centered"><code>Worksheet::insert_image_fit_to_cell_centered()</code></a>.</p>
+<p>Fixed floating-point precision issue in [<code>Worksheet::insert_image_fit_to_cell_centered()</code>].</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/165">Issue #165</a>.</p>
 </li>
 </ul>
@@ -588,7 +622,7 @@ escaped, inadvertently.</p>
 <h3 id="added-13"><a class="header" href="#added-13">Added</a></h3>
 <ul>
 <li>Added support for custom theme files using <code>.thmx</code> and <code>.xlsx</code> files as well
-as the previously supported <code>theme.xml</code> file. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.use_custom_theme"><code>Workbook::use_custom_theme()</code></a>.</li>
+as the previously supported <code>theme.xml</code> file. See [<code>Workbook::use_custom_theme()</code>].</li>
 </ul>
 <h2 id="0921---2025-11-17"><a class="header" href="#0921---2025-11-17">[0.92.1] - 2025-11-17</a></h2>
 <h3 id="added-14"><a class="header" href="#added-14">Added</a></h3>
@@ -606,12 +640,12 @@ as the previously supported <code>theme.xml</code> file. See <a href="https://do
 <ul>
 <li>
 <p>Added support for setting a custom theme using a <code>theme.xml</code> file extracted from an XLSX file.
-See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.use_custom_theme"><code>Workbook::use_custom_theme()</code></a>.</p>
+See [<code>Workbook::use_custom_theme()</code>].</p>
 <img src="https://rustxlsxwriter.github.io/images/app_theme_custom.png">
 </li>
 <li>
 <p>Added support for setting the Excel 2023/Aptos default theme. See
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.use_excel_2023_theme"><code>Workbook::use_excel_2023_theme()</code></a>.</p>
+[<code>Workbook::use_excel_2023_theme()</code>].</p>
 <img src="https://rustxlsxwriter.github.io/images/app_theme_excel_2023.png">
 </li>
 <li>
@@ -619,14 +653,14 @@ See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/str
 user to set a font other than "Calibri 11" as the default. This also takes the
 associated change in row height and column width into account to ensure that
 worksheet objects such as images and charts are positioned correctly.
-See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.set_default_format"><code>Workbook::set_default_format()</code></a>.</p>
+See [<code>Workbook::set_default_format()</code>].</p>
 </li>
 <li>
 <p>Added option to set a "Calibri 11" font that isn't part of the theme.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/158">Request #158</a>.</p>
 </li>
 </ul>
-<h3 id="fixed-12"><a class="header" href="#fixed-12">Fixed</a></h3>
+<h3 id="fixed-13"><a class="header" href="#fixed-13">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where setting a custom row height in character units wasn't
@@ -638,7 +672,7 @@ rounded to the nearest pixel.</p>
 <h3 id="added-16"><a class="header" href="#added-16">Added</a></h3>
 <ul>
 <li>
-<p>Added support for chart clustered/2D categories. See the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/cookbook/index.html#chart-clustered-categories">Clustered Chart</a> cookbook example.</p>
+<p>Added support for chart clustered/2D categories. See the <a href="crate::cookbook#chart-clustered-categories">Clustered Chart</a> cookbook example.</p>
 <img src="https://rustxlsxwriter.github.io/images/app_chart_clustered.png">
 </li>
 </ul>
@@ -648,12 +682,12 @@ rounded to the nearest pixel.</p>
 <code>=(Sheet1!$A$1:$A$2,Sheet1!$A$4:$A$5)</code>. These can only be added as strings.</p>
 </li>
 <li>
-<p>Added <code>Table::set_alt_text()</code> and <code>Table::set_alt_text_title()</code> methods to the
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Table.html"><code>Table</code></a> object to allow alternative text to be specified for screen readers.</p>
+<p>Added [<code>Table::set_alt_text()</code>] and [<code>Table::set_alt_text_title()</code>] methods to the
+[<code>Table</code>] object to allow alternative text to be specified for screen readers.</p>
 <img src="https://rustxlsxwriter.github.io/images/table_set_alt_text.png">
 </li>
 <li>
-<p>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.insert_image_fit_to_cell_centered"><code>Worksheet::insert_image_fit_to_cell_centered()</code></a> method to fit an
+<p>Added [<code>Worksheet::insert_image_fit_to_cell_centered()</code>] method to fit an
 image to a cell and also center it.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/157">Request #157</a>.</p>
 <img src="https://rustxlsxwriter.github.io/images/app_images_fit_to_cell.png">
@@ -669,13 +703,13 @@ party wrappers like <code>polars_excel_writer</code> to escape table functions.<
 <h3 id="added-18"><a class="header" href="#added-18">Added</a></h3>
 <ul>
 <li>
-<p>Added the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_zoom_to_fit"><code>Worksheet::set_zoom_to_fit()</code></a> method for chartsheets. It ensures
+<p>Added the [<code>Worksheet::set_zoom_to_fit()</code>] method for chartsheets. It ensures
 that a chartsheet is zoomed automatically by Excel when the window is resized.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/156">Request #156</a>.</p>
 </li>
-</ul>
-<ul>
-<li>Updated optional <code>polars</code> dependency to v0.51.</li>
+<li>
+<p>Updated optional <code>polars</code> dependency to v0.51.</p>
+</li>
 </ul>
 <h2 id="0900---2025-08-13"><a class="header" href="#0900---2025-08-13">[0.90.0] - 2025-08-13</a></h2>
 <h3 id="added-19"><a class="header" href="#added-19">Added</a></h3>
@@ -683,11 +717,11 @@ that a chartsheet is zoomed automatically by Excel when the window is resized.</
 <li>Updated optional <code>polars</code> dependency to v0.50, mainly for <code>polar_excel_writer</code>.</li>
 </ul>
 <h2 id="0891---2025-07-10"><a class="header" href="#0891---2025-07-10">[0.89.1] - 2025-07-10</a></h2>
-<h3 id="fixed-13"><a class="header" href="#fixed-13">Fixed</a></h3>
+<h3 id="fixed-14"><a class="header" href="#fixed-14">Fixed</a></h3>
 <ul>
 <li>
-<p>Fixed issue where <code>Worksheet::set_selection()</code> and
-<code>Worksheet::set_freeze_panes()</code> didn't work together.</p>
+<p>Fixed issue where [<code>Worksheet::set_selection()</code>] and
+[<code>Worksheet::set_freeze_panes()</code>] didn't work together.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/154">Issue #154</a>.</p>
 </li>
 </ul>
@@ -697,7 +731,7 @@ that a chartsheet is zoomed automatically by Excel when the window is resized.</
 <li>Updated optional <code>polars</code> dependency to v0.49.</li>
 </ul>
 <h2 id="0881---2025-06-28"><a class="header" href="#0881---2025-06-28">[0.88.1] - 2025-06-28</a></h2>
-<h3 id="fixed-14"><a class="header" href="#fixed-14">Fixed</a></h3>
+<h3 id="fixed-15"><a class="header" href="#fixed-15">Fixed</a></h3>
 <ul>
 <li>Fixed the way that the <code>zlib</code> feature is enabled. This doesn't affect
 <code>rust_xlsxwriter</code> but fixes optional enabling via Cargo <code>[features]</code> for third
@@ -708,7 +742,7 @@ party libraries such as <a href="https://crates.io/crates/polars_excel_writer"><
 <ul>
 <li>
 <p>Added <code>jiff</code> feature flag to allow support for <a href="https://docs.rs/jiff/latest/jiff"><code>Jiff</code></a> civil date and time
-types. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.ExcelDateTime.html"><code>ExcelDateTime</code></a>.</p>
+types. See [<code>ExcelDateTime</code>].</p>
 </li>
 <li>
 <p>Updated <code>zip</code> dependency to v4.0. This requires a MSRV of 1.75.0.</p>
@@ -731,7 +765,7 @@ and replaced by <code>Utility::serialize_option_datetime_to_excel()</code> which
 </li>
 </ul>
 <h2 id="0870---2025-05-15"><a class="header" href="#0870---2025-05-15">[0.87.0] - 2025-05-15</a></h2>
-<h3 id="fixed-15"><a class="header" href="#fixed-15">Fixed</a></h3>
+<h3 id="fixed-16"><a class="header" href="#fixed-16">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed yanked zip.rs dependency.</p>
@@ -739,7 +773,7 @@ and replaced by <code>Utility::serialize_option_datetime_to_excel()</code> which
 </li>
 </ul>
 <h2 id="0861---2025-04-25"><a class="header" href="#0861---2025-04-25">[0.86.1] - 2025-04-25</a></h2>
-<h3 id="fixed-16"><a class="header" href="#fixed-16">Fixed</a></h3>
+<h3 id="fixed-17"><a class="header" href="#fixed-17">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where the incorrect image was displayed when images were used in
@@ -751,7 +785,7 @@ headers and in cells in separate worksheets.</p>
 <h3 id="added-22"><a class="header" href="#added-22">Added</a></h3>
 <ul>
 <li>
-<p>Enabled <code>sync</code> for the internal components of <code>Worksheet</code> to allow it to by
+<p>Enabled <code>sync</code> for the internal components of [<code>Worksheet</code>] to allow it to by
 <code>sync</code> when required.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/144">Request #144</a>.</p>
 </li>
@@ -764,11 +798,11 @@ headers and in cells in separate worksheets.</p>
 <code>constant_memory</code> feature. This can be useful if the default temp directory
 isn't accessible or if it is loaded in memory (which would negate the effect
 of <code>constant_memory</code> mode).</p>
-<p>See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.set_tempdir"><code>Workbook::set_tempdir()</code></a>.</p>
+<p>See <code>Workbook::set_tempdir()</code>.</p>
 </li>
 </ul>
 <h2 id="0842---2025-03-24"><a class="header" href="#0842---2025-03-24">[0.84.2] - 2025-03-24</a></h2>
-<h3 id="fixed-17"><a class="header" href="#fixed-17">Fixed</a></h3>
+<h3 id="fixed-18"><a class="header" href="#fixed-18">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue when handling Unicode escapes in strings that don't occur at
@@ -793,19 +827,19 @@ character boundaries.</p>
 <h3 id="added-26"><a class="header" href="#added-26">Added</a></h3>
 <ul>
 <li>
-<p>Added support for merging Formats via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Format.html#method.merge"><code>Format::merge()</code></a> method.</p>
+<p>Added support for merging Formats via the [<code>Format::merge()</code>] method.</p>
 <p>This also enables the automatic handling of implicit formats at the
-intersection of row and column formats, see <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Format.html#row-and-column-formats">Row and Column Formats</a>.</p>
+intersection of row and column formats, see <a href="crate::Format#row-and-column-formats">Row and Column Formats</a>.</p>
 <img src="https://rustxlsxwriter.github.io/images/format_merge3.png">
 </li>
 <li>
 <p>Added additional utility/helper functions:</p>
 <ul>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/utility/fn.quote_sheet_name.html"><code>utility::quote_sheet_name()</code></a> - Enclose a worksheet name in single quotes
+<li>[<code>utility::quote_sheet_name()</code>] - Enclose a worksheet name in single quotes
 as required by Excel.</li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/utility/fn.worksheet_range.html"><code>utility::worksheet_range()</code></a> - Convert a worksheet name and cell reference
+<li>[<code>utility::worksheet_range()</code>] - Convert a worksheet name and cell reference
 to an Excel "<code>Sheet1!A1:B1</code>" style range string.</li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/utility/fn.worksheet_range_absolute.html"><code>utility::worksheet_range_absolute()</code></a> - Convert a worksheet name and cell
+<li>[<code>utility::worksheet_range_absolute()</code>] - Convert a worksheet name and cell
 reference to an Excel "<code>Sheet1!$A$1:$B$1</code>" style absolute range string.</li>
 </ul>
 </li>
@@ -819,7 +853,7 @@ reference to an Excel "<code>Sheet1!$A$1:$B$1</code>" style absolute range strin
 expanded to simplify hierarchical data. It is often used with the
 <code>SUBTOTAL()</code> function. For example:</p>
 <img src="https://rustxlsxwriter.github.io/images/worksheet_group_rows2.png">
-<p>See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/index.html#grouping-and-outlining-data">Grouping and outlining data</a>.</p>
+<p>See <a href="crate::worksheet#grouping-and-outlining-data">Grouping and outlining data</a>.</p>
 <p><br>
 <br></p>
 </li>
@@ -831,13 +865,13 @@ green triangle in the top left hand corner of the cell:</p>
 src="https://rustxlsxwriter.github.io/images/worksheet_ignore_error1.png"></p>
 <p>These warnings can be useful indicators that there is an issue in the
 spreadsheet but sometimes it is preferable to turn them off. At the file level
-these errors can be ignored by using <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.ignore_error"><code>Worksheet::ignore_error()</code></a> and
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.ignore_error_range"><code>Worksheet::ignore_error_range()</code></a>.</p>
-<p><br>
-<br></p>
+these errors can be ignored by using [<code>Worksheet::ignore_error()</code>] and
+[<code>Worksheet::ignore_error_range()</code>].</p>
+<br>
+<br>
 </li>
 <li>
-<p>Added support for worksheet background images via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.insert_background_image"><code>Worksheet::insert_background_image()</code></a> method.</p>
+<p>Added support for worksheet background images via the [<code>Worksheet::insert_background_image()</code>] method.</p>
 <img src="https://rustxlsxwriter.github.io/images/app_background_image.png">
 </li>
 </ul>
@@ -845,7 +879,7 @@ these errors can be ignored by using <a href="https://docs.rs/rust_xlsxwriter/la
 <h3 id="added-28"><a class="header" href="#added-28">Added</a></h3>
 <ul>
 <li>
-<p>Added support for checkboxes via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.insert_checkbox"><code>Worksheet::insert_checkbox()</code></a> method.</p>
+<p>Added support for checkboxes via the [<code>Worksheet::insert_checkbox()</code>] method.</p>
 <p>Checkboxes are <a href="https://techcommunity.microsoft.com/blog/excelblog/introducing-checkboxes-in-excel/4173561">a new feature added to Excel</a> in the last year. They are a way
 of displaying a boolean value as a checkbox in a cell. The underlying value is
 still an Excel <code>TRUE/FALSE</code> boolean value and can be used in formulas and in
@@ -857,9 +891,9 @@ references.</p>
 These aren't supported by Excel so they are replaced with default or custom
 string values. See:</p>
 <ul>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_nan_value"><code>Worksheet::set_nan_value()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_infinity_value"><code>Worksheet::set_infinity_value()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_neg_infinity_value"><code>Worksheet::set_neg_infinity_value()</code></a></li>
+<li>[<code>Worksheet::set_nan_value()</code>]</li>
+<li>[<code>Worksheet::set_infinity_value()</code>]</li>
+<li>[<code>Worksheet::set_neg_infinity_value()</code>]</li>
 </ul>
 </li>
 <li>
@@ -872,7 +906,7 @@ string values. See:</p>
 <ul>
 <li>
 <p>Added the optional crate feature <code>rust_decimal</code>  to allow writing the
-<a href="https://docs.rs/rust_decimal/latest/rust_decimal/struct.Decimal.html"><code>Decimal</code></a> type in <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write"><code>Worksheet::write()</code></a> via <a href="https://docs.rs/rust_decimal/latest/rust_decimal"><code>rust_decimal</code></a>. This requires
+<a href="https://docs.rs/rust_decimal/latest/rust_decimal/struct.Decimal.html"><code>Decimal</code></a> type in [<code>Worksheet::write()</code>] via <a href="https://docs.rs/rust_decimal/latest/rust_decimal"><code>rust_decimal</code></a>. This requires
 that the <code>Decimal</code> can be represented as a <code>f64</code> in Excel.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/127">Request #127</a></p>
 </li>
@@ -889,7 +923,7 @@ long strings with an upper limit for readability.</p>
 </li>
 </ul>
 <h2 id="0800---2024-12-07"><a class="header" href="#0800---2024-12-07">[0.80.0] - 2024-12-07</a></h2>
-<h3 id="fixed-18"><a class="header" href="#fixed-18">Fixed</a></h3>
+<h3 id="fixed-19"><a class="header" href="#fixed-19">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where unnecessary heap memory was being used to zip worksheets in
@@ -901,7 +935,7 @@ that mode/feature.</p>
 <h3 id="added-30"><a class="header" href="#added-30">Added</a></h3>
 <ul>
 <li>
-<p>Added the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/utility/fn.cell_autofit_width.html"><code>utility::cell_autofit_width()</code></a> function to allow users to
+<p>Added the [<code>utility::cell_autofit_width()</code>] function to allow users to
 calculate a string auto-fit width so that they can implement their own
 auto-fit functionality with additional logic.</p>
 </li>
@@ -911,7 +945,7 @@ auto-fit functionality with additional logic.</p>
 </li>
 </ul>
 <h2 id="0794---2024-11-18"><a class="header" href="#0794---2024-11-18">[0.79.4] - 2024-11-18</a></h2>
-<h3 id="fixed-19"><a class="header" href="#fixed-19">Fixed</a></h3>
+<h3 id="fixed-20"><a class="header" href="#fixed-20">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue when handling PNG images with 0 DPI but with DPI units set.</p>
@@ -922,13 +956,13 @@ auto-fit functionality with additional logic.</p>
 <h3 id="added-31"><a class="header" href="#added-31">Added</a></h3>
 <ul>
 <li>
-<p>Made the <code>FilterData::new_string_and_criteria()</code> and
-<code>FilterData::new_number_and_criteria()</code> functions public to allows users to
-implement the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/trait.IntoFilterData.html"><code>IntoFilterData</code></a> trait.</p>
+<p>Made the [<code>FilterData::new_string_and_criteria()</code>] and
+[<code>FilterData::new_number_and_criteria()</code>] functions public to allows users to
+implement the [<code>IntoFilterData</code>] trait.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/115">Request #115</a></p>
 </li>
 </ul>
-<h3 id="fixed-20"><a class="header" href="#fixed-20">Fixed</a></h3>
+<h3 id="fixed-21"><a class="header" href="#fixed-21">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed maximum cell width when autofitting columns. The maximum width is now
@@ -939,16 +973,14 @@ constrained to the Excel limit of 255 characters/1790 pixels.</p>
 <h2 id="0792---2024-11-09"><a class="header" href="#0792---2024-11-09">[0.79.2] - 2024-11-09</a></h2>
 <h3 id="added-32"><a class="header" href="#added-32">Added</a></h3>
 <ul>
-<li>
-<p>Added support for adding multiple objects (charts, images, shapes and buttons)
+<li>Added support for adding multiple objects (charts, images, shapes and buttons)
 of the same type in the same cell, but with unique offset values. This allows
 the user to position multiple objects using the same cell reference and
 different offset values when using functions like
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.insert_chart_with_offset"><code>Worksheet::insert_chart_with_offset()</code></a>.</p>
-</li>
+[<code>Worksheet::insert_chart_with_offset()</code>].</li>
 </ul>
 <h2 id="0791---2024-10-31"><a class="header" href="#0791---2024-10-31">[0.79.1] - 2024-10-31</a></h2>
-<h3 id="fixed-21"><a class="header" href="#fixed-21">Fixed</a></h3>
+<h3 id="fixed-22"><a class="header" href="#fixed-22">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where the precedence order of conditional formats wasn't being
@@ -968,14 +1000,14 @@ container for the xlsx file that it generates. The size limit for a standard
 zip file is 4GB for the overall container or for any of the uncompressed files
 within it.  Anything greater than that requires <a href="https://en.wikipedia.org/wiki/ZIP_(file_format)#ZIP64">ZIP64</a> support. In practice
 this would apply to worksheets with approximately 150 million cells, or more.</p>
-<p>See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.use_zip_large_file"><code>Workbook::use_zip_large_file()</code></a>.</p>
+<p>See [<code>Workbook::use_zip_large_file()</code>].</p>
 </li>
 </ul>
 <h2 id="0780---2024-10-01"><a class="header" href="#0780---2024-10-01">[0.78.0] - 2024-10-01</a></h2>
 <h3 id="added-34"><a class="header" href="#added-34">Added</a></h3>
 <ul>
 <li>
-<p>Added support for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/performance/index.html#constant-memory-mode">constant memory</a> mode to reduce memory usage when writing
+<p>Added support for <a href="crate::performance#constant-memory-mode">constant memory</a> mode to reduce memory usage when writing
 large worksheets.</p>
 <p>The <code>constant_memory</code> mode works by flushing the current row of data to disk
 when the user writes to a new row of data. This limits the overhead to one row
@@ -991,7 +1023,7 @@ and effectively constant, regardless of the amount of data written.</p>
 <h3 id="added-35"><a class="header" href="#added-35">Added</a></h3>
 <ul>
 <li>
-<p>Added support for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/index.html#chartsheets">Chartsheets</a>.</p>
+<p>Added support for <a href="crate::worksheet#chartsheets">Chartsheets</a>.</p>
 <p>A Chartsheet in Excel is a specialized type of worksheet that doesn't have
 cells but instead is used to display a single chart. It supports worksheet
 display options such as headers and footers, margins, tab selection and
@@ -1008,7 +1040,7 @@ print properties.</p>
 <ul>
 <li>
 <p>Added support for adding Textbox shapes to worksheets. See the documentation
-for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Shape.html"><code>Shape</code></a>.</p>
+for [<code>Shape</code>].</p>
 <img src="https://rustxlsxwriter.github.io/images/app_textbox.png">
 </li>
 </ul>
@@ -1038,11 +1070,11 @@ handled automatically as a result of the <code>regex</code> change.</p>
 <p>In Excel the data in a worksheet cell is comprised of a type, a value and a
 format. When using <code>rust_xlsxwriter</code> the type is inferred and the value and
 format are generally written at the same time using methods like
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_with_format"><code>Worksheet::write_with_format()</code></a>.</p>
+[<code>Worksheet::write_with_format()</code>].</p>
 <p>However, if required you can write the data separately and then add the format
-using the new methods like <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_cell_format"><code>Worksheet::set_cell_format()</code></a>,
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_range_format"><code>Worksheet::set_range_format()</code></a> and
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_range_format_with_border"><code>Worksheet::set_range_format_with_border()</code></a>.</p>
+using the new methods like [<code>Worksheet::set_cell_format()</code>],
+[<code>Worksheet::set_range_format()</code>] and
+[<code>Worksheet::set_range_format_with_border()</code>].</p>
 <img src="https://rustxlsxwriter.github.io/images/worksheet_set_range_format_with_border.png">
 </li>
 <li>
@@ -1062,7 +1094,7 @@ their own type).</p>
 <p>Added support for setting the default worksheet row height and also hiding all
 unused rows.</p>
 <img src="https://rustxlsxwriter.github.io/images/worksheet_hide_unused_rows.png">
-<p>See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_default_row_height"><code>Worksheet::set_default_row_height()</code></a> and  <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.hide_unused_rows"><code>Worksheet::hide_unused_rows()</code></a>.</p>
+<p>See [<code>Worksheet::set_default_row_height()</code>] and  [<code>Worksheet::hide_unused_rows()</code>].</p>
 </li>
 </ul>
 <h2 id="0720---2024-07-26"><a class="header" href="#0720---2024-07-26">[0.72.0] - 2024-07-26</a></h2>
@@ -1070,7 +1102,7 @@ unused rows.</p>
 <ul>
 <li>
 <p>Added support for cell Notes (previously called Comments). See the
-documentation for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Note.html"><code>Note</code></a>.</p>
+documentation for [<code>Note</code>].</p>
 <p>A Note is a post-it style message that is revealed when the user mouses over
 a worksheet cell. The presence of a Note is indicated by a small red
 triangle in the upper right-hand corner of the cell.</p>
@@ -1097,7 +1129,7 @@ remaining lifespan and interest levels of the author).</p>
 <p>Instead, as a workaround, the Rust <a href="https://crates.io/crates/vba_extract"><code>vba_extract</code></a> utility is used to
 extract <code>vbaProject.bin</code> files from existing xlsm files which can then be
 added to <code>rust_xlsxwriter</code> files.</p>
-<p>See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/macros/index.html">Working with VBA Macros</a>.</p>
+<p>See <a href="crate::macros">Working with VBA Macros</a>.</p>
 <img src="https://rustxlsxwriter.github.io/images/app_macros.png">
 </li>
 </ul>
@@ -1109,7 +1141,7 @@ added to <code>rust_xlsxwriter</code> files.</p>
 <p>Data validation is a feature of Excel that allows you to restrict the data
 that a user enters in a cell and to display associated help and warning
 messages. It also allows you to restrict input to values in a dropdown list.</p>
-<p>See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.DataValidation.html"><code>DataValidation</code></a> for details.</p>
+<p>See [<code>DataValidation</code>] for details.</p>
 <img src="https://rustxlsxwriter.github.io/images/data_validation_intro1.png">
 </li>
 </ul>
@@ -1117,9 +1149,9 @@ messages. It also allows you to restrict input to values in a dropdown list.</p>
 <h3 id="added-42"><a class="header" href="#added-42">Added</a></h3>
 <ul>
 <li>Added support for adjusting the layout position of chart elements: plot
-area, legend, title, and axis labels. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartLayout.html"><code>ChartLayout</code></a>.</li>
+area, legend, title, and axis labels. See [<code>ChartLayout</code>].</li>
 </ul>
-<h3 id="fixed-22"><a class="header" href="#fixed-22">Fixed</a></h3>
+<h3 id="fixed-23"><a class="header" href="#fixed-23">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where a worksheet name required quoting when used with
@@ -1136,7 +1168,7 @@ weren't comprehensive enough. <a href="https://github.com/jmcnamara/rust_xlsxwri
 </ul>
 <h3 id="changed-4"><a class="header" href="#changed-4">Changed</a></h3>
 <ul>
-<li>Changed the method signatures of the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Format.html"><code>Image</code></a> helper methods from <code>&amp;mut self</code> to <code>mut self</code> to allow method chaining. This is an API/ABI break.</li>
+<li>Changed the method signatures of the [<code>Image</code>] helper methods from <code>&amp;mut self</code> to <code>mut self</code> to allow method chaining. This is an API/ABI break.</li>
 </ul>
 <h2 id="0670---2024-06-17"><a class="header" href="#0670---2024-06-17">[0.67.0] - 2024-06-17</a></h2>
 <h3 id="added-44"><a class="header" href="#added-44">Added</a></h3>
@@ -1162,7 +1194,7 @@ please test it for your own scenario when enabling it since a performance
 improvement is not guaranteed in all cases.</p>
 </li>
 <li>
-<p>Added Excel <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/cookbook/index.html#document-properties-setting-the-sensitivity-label">Sensitivity Label</a> cookbook example and explanation.</p>
+<p>Added Excel <a href="crate::cookbook#document-properties-setting-the-sensitivity-label">Sensitivity Label</a> cookbook example and explanation.</p>
 <p>Sensitivity Labels are a property that can be added to an Office 365
 document to indicate that it is compliant with a company’s information
 protection policies. Sensitivity Labels have designations like
@@ -1177,32 +1209,32 @@ versions of Office.</p>
 <h2 id="0660---2024-06-12"><a class="header" href="#0660---2024-06-12">[0.66.0] - 2024-06-12</a></h2>
 <h3 id="added-45"><a class="header" href="#added-45">Added</a></h3>
 <ul>
-<li>Added example of using a secondary X axis. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/index.html#secondary-axes">Chart Secondary Axes</a>.</li>
+<li>Added example of using a secondary X axis. See <a href="crate::chart#secondary-axes">Chart Secondary Axes</a>.</li>
 </ul>
 <h3 id="changed-5"><a class="header" href="#changed-5">Changed</a></h3>
 <ul>
-<li>Changed <code>ChartSeries::set_y2_axis()</code> to <code>ChartSeries::set_secondary_axis()</code> for API consistency.</li>
+<li>Changed <code>ChartSeries::set_y2_axis()</code> to [<code>ChartSeries::set_secondary_axis()</code>] for API consistency.</li>
 </ul>
 <h2 id="0650---2024-06-11"><a class="header" href="#0650---2024-06-11">[0.65.0] - 2024-06-11</a></h2>
 <h3 id="added-46"><a class="header" href="#added-46">Added</a></h3>
 <ul>
 <li>
-<p>Added support for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/index.html#secondary-axes">Chart Secondary Axes</a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/index.html#combined-charts">Combined Charts</a>.</p>
+<p>Added support for <a href="crate::chart#secondary-axes">Chart Secondary Axes</a> and <a href="crate::chart#combined-charts">Combined Charts</a>.</p>
 <img src="https://rustxlsxwriter.github.io/images/chart_series_set_secondary_axis.png">
 </li>
 </ul>
 <h2 id="0642---2024-04-13"><a class="header" href="#0642---2024-04-13">[0.64.2] - 2024-04-13</a></h2>
-<h3 id="fixed-23"><a class="header" href="#fixed-23">Fixed</a></h3>
+<h3 id="fixed-24"><a class="header" href="#fixed-24">Fixed</a></h3>
 <ul>
 <li>Fixed internal links in table of contents.</li>
 </ul>
 <h2 id="0641---2024-03-26"><a class="header" href="#0641---2024-03-26">[0.64.1] - 2024-03-26</a></h2>
 <h3 id="added-47"><a class="header" href="#added-47">Added</a></h3>
 <ul>
-<li>Added the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_screen_gridlines"><code>worksheet::set_screen_gridlines()</code></a> method to turn on/offscreen gridlines.</li>
+<li>Added the <a href="crate::Worksheet::set_screen_gridlines"><code>worksheet::set_screen_gridlines()</code></a> method to turn on/offscreen gridlines.</li>
 </ul>
 <ul>
-<li>Added updated docs on <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/index.html">Working with Workbooks</a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/index.html">Working with Worksheets</a>.</li>
+<li>Added updated docs on <a href="crate::workbook">Working with Workbooks</a> and <a href="crate::worksheet">Working with Worksheets</a>.</li>
 </ul>
 <h2 id="0640---2024-03-18"><a class="header" href="#0640---2024-03-18">[0.64.0] - 2024-03-18</a></h2>
 <h3 id="added-48"><a class="header" href="#added-48">Added</a></h3>
@@ -1211,7 +1243,7 @@ versions of Office.</p>
 <p>Add support for worksheet sparklines. Sparklines are a feature of Excel 2010+
 which allows you to add small charts to worksheet cells. These are useful for
 showing data trends in a compact visual format.</p>
-<p>See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/sparkline/index.html">Working with Sparklines</a>.</p>
+<p>See <a href="crate::sparkline">Working with Sparklines</a>.</p>
 <img src="https://rustxlsxwriter.github.io/images/sparklines1.png">
 </li>
 </ul>
@@ -1220,8 +1252,8 @@ showing data trends in a compact visual format.</p>
 <ul>
 <li>
 <p>Added support for embedding images into worksheets with
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.embed_image"><code>worksheet::embed_image()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.embed_image_with_format"><code>worksheet::embed_image_with_format()</code></a> and
-the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Format.html"><code>Image</code></a> struct. See the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/cookbook/index.html#insert-images-embedding-an-image-in-a-cell">Embedded Images</a> example.</p>
+<a href="crate::Worksheet::embed_image"><code>worksheet::embed_image()</code></a> and <a href="crate::Worksheet::embed_image_with_format"><code>worksheet::embed_image_with_format()</code></a> and
+the [<code>Image</code>] struct. See the <a href="crate::cookbook#insert-images-embedding-an-image-in-a-cell">Embedded Images</a> example.</p>
 <p>This can be useful if you are building a spreadsheet of products with a
 column of images for each product. Embedded images move with the cell so they
 can be used in worksheet tables or data ranges that will be sorted or
@@ -1235,7 +1267,7 @@ from 2023 onwards.</p>
 <a href="https://crates.io/crates/polars_excel_writer"><code>polars_excel_writer</code></a>.</p>
 </li>
 <li>
-<p>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/utility/fn.check_sheet_name.html"><code>utility::check_sheet_name()</code></a> function to allow checking for valid
+<p>Added [<code>utility::check_sheet_name()</code>] function to allow checking for valid
 worksheet names according to Excel's naming rules. This functionality was
 previously <code>pub(crate)</code> private.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/83">Feature Request #83</a>.</p>
@@ -1244,8 +1276,8 @@ previously <code>pub(crate)</code> private.</p>
 <h3 id="removed-1"><a class="header" href="#removed-1">Removed</a></h3>
 <ul>
 <li>
-<p>Removed unnecessary lifetime on <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Format.html"><code>Format</code></a> objects used in Worksheet <code>write()</code>
-methods. This allows the the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/trait.IntoExcelData.html"><code>IntoExcelData</code></a> trait to be defined for user
+<p>Removed unnecessary lifetime on [<code>Format</code>] objects used in Worksheet <code>write()</code>
+methods. This allows the the [<code>IntoExcelData</code>] trait to be defined for user
 types and have them include a default format. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/85">Feature Request #85</a>.</p>
 </li>
 </ul>
@@ -1253,11 +1285,11 @@ types and have them include a default format. See <a href="https://github.com/jm
 <h3 id="added-50"><a class="header" href="#added-50">Added</a></h3>
 <ul>
 <li>
-<p>Added support for adding a worksheet <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Table.html"><code>Table</code></a> as a serialization format. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/serializer/struct.SerializeFieldOptions.html#method.set_table"><code>SerializeFieldOptions::set_table()</code></a>.</p>
+<p>Added support for adding a worksheet [<code>Table</code>] as a serialization format. See <code>SerializeFieldOptions::set_table()</code>.</p>
 </li>
 <li>
-<p>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.get_serialize_dimensions"><code>Worksheet::get_serialize_dimensions()</code></a> and
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.get_serialize_column_dimensions"><code>Worksheet::get_serialize_column_dimensions()</code></a> methods to get dimensions
+<p>Added <code>Worksheet::get_serialize_dimensions()</code> and
+<code>Worksheet::get_serialize_column_dimensions()</code> methods to get dimensions
 from a serialized range.</p>
 </li>
 <li>
@@ -1267,7 +1299,7 @@ from a serialized range.</p>
 </ul>
 <h3 id="changed-6"><a class="header" href="#changed-6">Changed</a></h3>
 <ul>
-<li>Changed APIs for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Table.html"><code>Table</code></a> to return <code>Table</code> instead of <code>&amp;Table</code> to allow
+<li>Changed APIs for [<code>Table</code>] to return <code>Table</code> instead of <code>&amp;Table</code> to allow
 methods to be chained. This makes worksheet Table usage easier during
 serialization. Note that this is a backward incompatible change.</li>
 </ul>
@@ -1278,12 +1310,12 @@ serialization. Note that this is a backward incompatible change.</li>
 <p>Added support for a <code>XlsxSerialize</code> derive and struct attributes to control
 the formatting and options of the Excel output during serialization. These are
 similar in intention to Serde container/field attributes.</p>
-<p>See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/serializer/index.html#controlling-excel-output-via-xlsxserialize-and-struct-attributes">Controlling Excel output via <code>XlsxSerialize</code> and struct attributes</a> and
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/serializer/index.html#working-with-serde">Working with Serde</a>.</p>
+<p>See Controlling Excel output via <code>XlsxSerialize</code> and struct attributes and
+Working with Serde.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/66">Feature Request #66</a>.</p>
 </li>
 <li>
-<p>Added <code>XlsxError::CustomError</code> as a target error for external crates/apps.</p>
+<p>Added [<code>XlsxError::CustomError</code>] as a target error for external crates/apps.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/72">Feature Request #72</a>.</p>
 </li>
 </ul>
@@ -1293,15 +1325,15 @@ similar in intention to Serde container/field attributes.</p>
 <li>
 <p>Added support for setting Serde headers using deserialization of a target
 struct type as well as the previous method of using serialization and an
-instance of the struct type. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/serializer/index.html#setting-serialization-headers">Setting serialization headers</a>.</p>
+instance of the struct type. See Setting serialization headers.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/63">Feature Request #63</a>.</p>
 </li>
 <li>
 <p>Added additional support for serialization header and field options via
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/serializer/struct.CustomSerializeField.html"><code>CustomSerializeField</code></a>.</p>
+<code>CustomSerializeField</code>.</p>
 </li>
 <li>
-<p>Added support for writing <code>Result&lt;T, E&gt;</code> with <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write"><code>Worksheet::write()</code></a> when <code>T</code>
+<p>Added support for writing <code>Result&lt;T, E&gt;</code> with [<code>Worksheet::write()</code>] when <code>T</code>
 and <code>E</code> are supported types.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/64">Feature Request #64</a>.</p>
 </li>
@@ -1309,23 +1341,21 @@ and <code>E</code> are supported types.</p>
 <h2 id="0590---2023-12-15"><a class="header" href="#0590---2023-12-15">[0.59.0] - 2023-12-15</a></h2>
 <h3 id="added-53"><a class="header" href="#added-53">Added</a></h3>
 <ul>
-<li>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/utility/fn.serialize_option_datetime_to_excel.html"><code>serialize_option_datetime_to_excel()</code></a> to help serialization of
+<li>Added <code>serialize_option_datetime_to_excel()</code> to help serialization of
 <code>Option</code> Chrono types. <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/62">Feature Request #62</a>.</li>
 </ul>
 <h2 id="0580---2023-12-11"><a class="header" href="#0580---2023-12-11">[0.58.0] - 2023-12-11</a></h2>
 <h3 id="added-54"><a class="header" href="#added-54">Added</a></h3>
 <ul>
-<li>
-<p>Added serialization support for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.ExcelDateTime.html"><code>ExcelDateTime</code></a> and <a href="https://docs.rs/chrono/latest/chrono"><code>Chrono</code></a> date/time
-types. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/serializer/index.html#serializing-dates-and-times">Working with Serde - Serializing dates and times</a>.</p>
-</li>
+<li>Added serialization support for [<code>ExcelDateTime</code>] and <a href="https://docs.rs/chrono/latest/chrono"><code>Chrono</code></a> date/time
+types. See Working with Serde - Serializing dates and times.</li>
 </ul>
 <h2 id="0570---2023-12-09"><a class="header" href="#0570---2023-12-09">[0.57.0] - 2023-12-09</a></h2>
 <h3 id="added-55"><a class="header" href="#added-55">Added</a></h3>
 <ul>
 <li>
 <p>Added support for Serde serialization. This requires the <code>serde</code> feature flag
-to be enabled. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/serializer/index.html#working-with-serde">Working with Serde</a>.</p>
+to be enabled. See Working with Serde.</p>
 </li>
 <li>
 <p>Added support for writing <code>u64</code> and <code>i64</code> number within Excel's limitations.
@@ -1342,69 +1372,69 @@ release to use extended enums. This is an API change with the version released
 earlier this week but it provides a cleaner interface.</p>
 </li>
 <li>
-<p>Added support for <code>Option&lt;T&gt;</code> wrapped types to <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write"><code>Worksheet::write()</code></a>.</p>
+<p>Added support for <code>Option&lt;T&gt;</code> wrapped types to [<code>Worksheet::write()</code>].</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/59">Feature Request #59</a>.</p>
 </li>
 </ul>
 <h2 id="0550---2023-11-21"><a class="header" href="#0550---2023-11-21">[0.55.0] - 2023-11-21</a></h2>
 <h3 id="added-57"><a class="header" href="#added-57">Added</a></h3>
 <ul>
-<li>Added support for conditional formatting. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/conditional_format/index.html">Working with Conditional Formats</a>.</li>
+<li>Added support for conditional formatting. See <a href="crate::conditional_format">Working with Conditional Formats</a>.</li>
 </ul>
 <h2 id="0540---2023-11-04"><a class="header" href="#0540---2023-11-04">[0.54.0] - 2023-11-04</a></h2>
 <h3 id="added-58"><a class="header" href="#added-58">Added</a></h3>
 <ul>
 <li>
 <p>Added option to add a chart data table to charts via the
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.Chart.html#method.set_data_table"><code>Chart::set_data_table()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartDataTable.html"><code>ChartDataTable</code></a>.</p>
+[<code>Chart::set_data_table()</code>] and [<code>ChartDataTable</code>].</p>
 </li>
 <li>
 <p>Added option to set the display units on a Y-axis to units such as Thousands or
-Millions via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_display_unit_type"><code>ChartAxis::set_display_unit_type()</code></a> method.</p>
+Millions via the [<code>ChartAxis::set_display_unit_type()</code>] method.</p>
 </li>
 <li>
-<p>Added option to set the crossing position of axes via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_crossing"><code>ChartAxis::set_crossing()</code></a> method.</p>
+<p>Added option to set the crossing position of axes via the [<code>ChartAxis::set_crossing()</code>] method.</p>
 </li>
 <li>
-<p>Added option to set the axes label alignment via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_label_alignment"><code>ChartAxis::set_label_alignment()</code></a> method.</p>
+<p>Added option to set the axes label alignment via the [<code>ChartAxis::set_label_alignment()</code>] method.</p>
 </li>
 <li>
 <p>Added option to turn on/off line smoothing for Line and Scatter charts via the
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartSeries.html#method.set_smooth"><code>ChartSeries::set_smooth()</code></a> method.</p>
+[<code>ChartSeries::set_smooth()</code>] method.</p>
 </li>
 </ul>
 <h2 id="0530---2023-10-30"><a class="header" href="#0530---2023-10-30">[0.53.0] - 2023-10-30</a></h2>
 <h3 id="added-59"><a class="header" href="#added-59">Added</a></h3>
 <ul>
 <li>
-<p>Added support for Excel Stock charts. See the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/cookbook/index.html#chart-stock-excel-stock-chart-example">Stock Chart</a> cookbook example.</p>
+<p>Added support for Excel Stock charts. See the <a href="crate::cookbook#chart-stock-excel-stock-chart-example">Stock Chart</a> cookbook example.</p>
 </li>
 <li>
 <p>Added support to charts for:</p>
 <ul>
-<li>Up-Down bars via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.Chart.html#method.set_up_down_bars"><code>Chart::set_up_down_bars()</code></a> struct and methods.</li>
-<li>High-Low lines via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.Chart.html#method.set_high_low_lines"><code>Chart::set_high_low_lines()</code></a> struct and methods.</li>
-<li>Drop lines via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.Chart.html#method.set_high_low_lines"><code>Chart::set_high_low_lines()</code></a> struct and methods.</li>
+<li>Up-Down bars via the [<code>Chart::set_up_down_bars()</code>] struct and methods.</li>
+<li>High-Low lines via the [<code>Chart::set_high_low_lines()</code>] struct and methods.</li>
+<li>Drop lines via the [<code>Chart::set_high_low_lines()</code>] struct and methods.</li>
 <li>Chart axis support for Date, Text, and Automatic axes via the
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_date_axis"><code>ChartAxis::set_date_axis()</code></a>, <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_text_axis"><code>ChartAxis::set_text_axis()</code></a>,
-and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_automatic_axis"><code>ChartAxis::set_automatic_axis()</code></a> methods.</li>
+[<code>ChartAxis::set_date_axis()</code>], [<code>ChartAxis::set_text_axis()</code>],
+and [<code>ChartAxis::set_automatic_axis()</code>] methods.</li>
 <li>Chart axis support for minimum and maximum date values via the
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_min_date"><code>ChartAxis::set_min_date()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_max_date"><code>ChartAxis::set_max_date()</code></a> methods.</li>
+[<code>ChartAxis::set_min_date()</code>] and [<code>ChartAxis::set_max_date()</code>] methods.</li>
 </ul>
 </li>
 <li>
 <p>Add worksheet syntactic helper methods
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_row_with_format"><code>Worksheet::write_row_with_format()</code></a> and
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_column_with_format"><code>Worksheet::write_column_with_format()</code></a>.</p>
+[<code>Worksheet::write_row_with_format()</code>] and
+[<code>Worksheet::write_column_with_format()</code>].</p>
 </li>
 </ul>
 <h2 id="0520---2023-10-20"><a class="header" href="#0520---2023-10-20">[0.52.0] - 2023-10-20</a></h2>
 <h3 id="added-60"><a class="header" href="#added-60">Added</a></h3>
 <ul>
-<li>Added support for chart series error bars via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartErrorBars.html"><code>ChartErrorBars</code></a> struct
+<li>Added support for chart series error bars via the [<code>ChartErrorBars</code>] struct
 and methods.</li>
 </ul>
-<h3 id="fixed-24"><a class="header" href="#fixed-24">Fixed</a></h3>
+<h3 id="fixed-25"><a class="header" href="#fixed-25">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed XML error in non-Pie charts.</p>
@@ -1415,11 +1445,11 @@ and methods.</li>
 <h3 id="added-61"><a class="header" href="#added-61">Added</a></h3>
 <ul>
 <li>
-<p>Added support for chart gradient fill formatting via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartGradientFill.html"><code>ChartGradientFill</code></a> struct and methods.</p>
+<p>Added support for chart gradient fill formatting via the [<code>ChartGradientFill</code>] struct and methods.</p>
 </li>
 <li>
 <p>Added support for formatting the chart trendlines' data labels via the
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartTrendline.html#method.set_label_font"><code>ChartTrendline::set_label_font</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartTrendline.html#method.set_label_format"><code>ChartTrendline::set_label_format</code></a> methods.</p>
+<a href="crate::ChartTrendline::set_label_font"><code>ChartTrendline::set_label_font</code></a> and <a href="crate::ChartTrendline::set_label_format"><code>ChartTrendline::set_label_format</code></a> methods.</p>
 </li>
 </ul>
 <h2 id="0500---2023-10-12"><a class="header" href="#0500---2023-10-12">[0.50.0] - 2023-10-12</a></h2>
@@ -1427,11 +1457,11 @@ and methods.</li>
 <ul>
 <li>
 <p>Added support for chart trendlines (Linear, Polynomial, Moving Average, etc.)
-via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartTrendline.html"><code>ChartTrendline</code></a> struct and methods.</p>
+via the [<code>ChartTrendline</code>] struct and methods.</p>
 </li>
 <li>
-<p>Added the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_very_hidden"><code>Worksheet::set_very_hidden()</code></a> method to hide a worksheet similar
-to the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_hidden"><code>Worksheet::set_hidden()</code></a> method. The difference is that the worksheet
+<p>Added the [<code>Worksheet::set_very_hidden()</code>] method to hide a worksheet similar
+to the [<code>Worksheet::set_hidden()</code>] method. The difference is that the worksheet
 can only be unhidden by VBA and cannot be unhidden in the the Excel user
 interface.</p>
 </li>
@@ -1439,9 +1469,9 @@ interface.</p>
 <p>Added support for leader lines to non-Pie charts.</p>
 </li>
 </ul>
-<h3 id="fixed-25"><a class="header" href="#fixed-25">Fixed</a></h3>
+<h3 id="fixed-26"><a class="header" href="#fixed-26">Fixed</a></h3>
 <ul>
-<li>Fixed handling of <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Formula.html#formulas-added-in-excel-2010-and-later">future functions</a> in table formulas.</li>
+<li>Fixed handling of <a href="crate::Formula#formulas-added-in-excel-2010-and-later">future functions</a> in table formulas.</li>
 </ul>
 <h2 id="0490---2023-09-19"><a class="header" href="#0490---2023-09-19">[0.49.0] - 2023-09-19</a></h2>
 <h3 id="added-63"><a class="header" href="#added-63">Added</a></h3>
@@ -1449,31 +1479,31 @@ interface.</p>
 <li>
 <p>Added chart options to control how non-data cells are displayed.</p>
 <ul>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.Chart.html#method.show_empty_cells_as"><code>Chart::show_empty_cells_as()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.Chart.html#method.show_na_as_empty_cell"><code>Chart::show_na_as_empty_cell()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.Chart.html#method.show_hidden_data"><code>Chart::show_hidden_data()</code></a></li>
+<li>[<code>Chart::show_empty_cells_as()</code>]</li>
+<li>[<code>Chart::show_na_as_empty_cell()</code>]</li>
+<li>[<code>Chart::show_hidden_data()</code>]</li>
 </ul>
 </li>
-</ul>
-<ul>
-<li>Updated Polar's dependency and <code>PolarError</code> import to reflect changes in Polars v 0.33.2.</li>
+<li>
+<p>Updated Polar's dependency and <code>PolarError</code> import to reflect changes in Polars v 0.33.2.</p>
+</li>
 </ul>
 <h2 id="0480---2023-09-08"><a class="header" href="#0480---2023-09-08">[0.48.0] - 2023-09-08</a></h2>
 <h3 id="added-64"><a class="header" href="#added-64">Added</a></h3>
 <ul>
-<li>Added support for custom total formulas to <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/enum.TableFunction.html"><code>TableFunction</code></a>.</li>
+<li>Added support for custom total formulas to [<code>TableFunction</code>].</li>
 </ul>
 <h2 id="0470---2023-09-02"><a class="header" href="#0470---2023-09-02">[0.47.0] - 2023-09-02</a></h2>
 <h3 id="added-65"><a class="header" href="#added-65">Added</a></h3>
 <ul>
 <li>
 <p>Added <code>wasm</code> feature flag to help compilation on Wasm/Javascript targets. Also
-added mapping from a <code>XlsxError</code> to a <code>JsValue</code> error.</p>
+added mapping from a [<code>XlsxError</code>] to a <code>JsValue</code> error.</p>
 <p>See the <a href="https://github.com/Clipi-12/rust_xlsx_wasm_example">rust_xlsx_wasm_example</a> sample application that demonstrates
 accessing <code>rust_xlsxwriter</code> code from JavaScript, Node.js, Deno and Wasmtime.</p>
 </li>
 <li>
-<p>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.save_to_writer"><code>Workbook::save_to_writer()</code></a> method to make it easier to interact with
+<p>Added [<code>Workbook::save_to_writer()</code>] method to make it easier to interact with
 interfaces that implement the <code>&lt;W: Write&gt;</code> trait.</p>
 </li>
 </ul>
@@ -1482,13 +1512,13 @@ interfaces that implement the <code>&lt;W: Write&gt;</code> trait.</p>
 <ul>
 <li>
 <p>Added <code>polars</code> feature flag to help interoperability with Polars. Currently
-it only implements <code>PolarsError</code> and <code>XlsxError</code> mapping but other
+it only implements <code>PolarsError</code> and [<code>XlsxError</code>] mapping but other
 functionality may be added in the future. These changes are added to support
 the <a href="https://crates.io/crates/polars_excel_writer"><code>polars_excel_writer</code></a> crate.</p>
 </li>
 </ul>
 <h2 id="0450---2023-08-12"><a class="header" href="#0450---2023-08-12">[0.45.0] - 2023-08-12</a></h2>
-<h3 id="fixed-26"><a class="header" href="#fixed-26">Fixed</a></h3>
+<h3 id="fixed-27"><a class="header" href="#fixed-27">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed "multiply with overflow" issue when image locations in the worksheet
@@ -1505,8 +1535,8 @@ with large multi-worksheet files.</li>
 <h2 id="0430---2023-07-27"><a class="header" href="#0430---2023-07-27">[0.43.0] - 2023-07-27</a></h2>
 <h3 id="added-68"><a class="header" href="#added-68">Added</a></h3>
 <ul>
-<li>Added support for worksheet <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Table.html"><code>Table</code></a> header and cell formatting via the
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.TableColumn.html#method.set_format"><code>TableColumn::set_format()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.TableColumn.html#method.set_header_format"><code>TableColumn::set_header_format()</code></a> methods.</li>
+<li>Added support for worksheet [<code>Table</code>] header and cell formatting via the
+[<code>TableColumn::set_format()</code>] and [<code>TableColumn::set_header_format()</code>] methods.</li>
 </ul>
 <h2 id="0420---2023-07-11"><a class="header" href="#0420---2023-07-11">[0.42.0] - 2023-07-11</a></h2>
 <h3 id="changed-7"><a class="header" href="#changed-7">Changed</a></h3>
@@ -1518,8 +1548,8 @@ with large multi-worksheet files.</li>
 </li>
 <li>
 <p>Renamed the worksheet <code>write_datetime()</code> method to the API consistent
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_datetime_with_format"><code>write_datetime_with_format()</code></a> and introduced a new
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_datetime"><code>write_datetime()</code></a> method that doesn't take a format. This is
+<a href="crate::Worksheet::write_datetime_with_format"><code>write_datetime_with_format()</code></a> and introduced a new
+<a href="crate::Worksheet::write_datetime"><code>write_datetime()</code></a> method that doesn't take a format. This is
 required to fix a error in the APIs that prevented an unformatted datetime
 from taking the row or column format.</p>
 <p><strong>Note</strong>: This is a backwards incompatible change.</p>
@@ -1529,7 +1559,7 @@ from taking the row or column format.</p>
 <h3 id="added-69"><a class="header" href="#added-69">Added</a></h3>
 <ul>
 <li>
-<p>Added a <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/tutorial/index.html">Tutorial</a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/cookbook/index.html">Cookbook</a> section to the <code>doc.rs</code> documentation.</p>
+<p>Added a <a href="crate::tutorial">Tutorial</a> and <a href="crate::cookbook">Cookbook</a> section to the <code>doc.rs</code> documentation.</p>
 </li>
 <li>
 <p>Added a check, and and error result, for case-insensitive duplicate sheet
@@ -1539,17 +1569,17 @@ names. Also added sheet name validation to chart series.</p>
 <li>
 <p>Added cell range name handling utility functions:</p>
 <ul>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/utility/fn.column_number_to_name.html"><code>column_number_to_name()</code></a> - Convert a zero indexed column cell reference
+<li><a href="crate::utility::column_number_to_name"><code>column_number_to_name()</code></a> - Convert a zero indexed column cell reference
 to a string like <code>"A"</code>.</li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/utility/fn.column_name_to_number.html"><code>column_name_to_number()</code></a> - Convert a column string such as <code>"A"</code> to a
+<li><a href="crate::utility::column_name_to_number"><code>column_name_to_number()</code></a> - Convert a column string such as <code>"A"</code> to a
 zero indexed column reference.</li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/utility/fn.row_col_to_cell.html"><code>row_col_to_cell()</code></a> - Convert zero indexed row and column cell numbers to
+<li><a href="crate::utility::row_col_to_cell"><code>row_col_to_cell()</code></a> - Convert zero indexed row and column cell numbers to
 a <code>A1</code> style string.</li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/utility/fn.row_col_to_cell_absolute.html"><code>row_col_to_cell_absolute()</code></a> - Convert zero indexed row and column cell
+<li><a href="crate::utility::row_col_to_cell_absolute"><code>row_col_to_cell_absolute()</code></a> - Convert zero indexed row and column cell
 numbers to an absolute <code>$A$1</code> style range string.</li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/utility/fn.cell_range.html"><code>cell_range()</code></a> - Convert zero indexed row and col cell numbers to a
+<li><a href="crate::utility::cell_range"><code>cell_range()</code></a> - Convert zero indexed row and col cell numbers to a
 <code>A1:B1</code> style range string.</li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/utility/fn.cell_range_absolute.html"><code>cell_range_absolute()</code></a> - Convert zero indexed row and col cell numbers to
+<li><a href="crate::utility::cell_range_absolute"><code>cell_range_absolute()</code></a> - Convert zero indexed row and col cell numbers to
 an absolute <code>$A$1:$B$1</code></li>
 </ul>
 </li>
@@ -1557,38 +1587,38 @@ an absolute <code>$A$1:$B$1</code></li>
 <h2 id="0410---2023-06-20"><a class="header" href="#0410---2023-06-20">[0.41.0] - 2023-06-20</a></h2>
 <ul>
 <li>
-<p>Added the native <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.ExcelDateTime.html"><code>ExcelDateTime</code></a> struct to allow handling of dates and times
+<p>Added the native [<code>ExcelDateTime</code>] struct to allow handling of dates and times
 without a dependency on the <a href="https://docs.rs/chrono/latest/chrono"><code>Chrono</code></a> library. The Chrono library is now an
 optional feature/dependency. It is included by default in this release for
 compatibility with previous versions but it will be optionally off in the next
 and subsequent versions.</p>
-<p>All date/time APIs support both the native <code>ExcelDateTime</code> and <code>Chrono</code> types
-via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/trait.IntoExcelDateTime.html"><code>IntoExcelDateTime</code></a> trait.</p>
+<p>All date/time APIs support both the native [<code>ExcelDateTime</code>] and <code>Chrono</code> types
+via the [<code>IntoExcelDateTime</code>] trait.</p>
 <p>The <code>worksheet.write_date()</code> and <code>worksheet.write_time()</code> methods have been
 moved to "undocumented" since the same functionality is available via
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_datetime"><code>Worksheet::write_datetime()</code></a>. This is a soft deprecation.</p>
+[<code>Worksheet::write_datetime()</code>]. This is a soft deprecation.</p>
 </li>
 </ul>
 <h2 id="0400---2023-05-31"><a class="header" href="#0400---2023-05-31">[0.40.0] - 2023-05-31</a></h2>
 <ul>
 <li>
-<p>Added support for worksheet tables. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Table.html"><code>Table</code></a> and the
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.add_table"><code>Worksheet::add_table()</code></a> method.</p>
+<p>Added support for worksheet tables. See [<code>Table</code>] and the
+[<code>Worksheet::add_table()</code>] method.</p>
 </li>
 <li>
-<p>Added support for the <code>bool</code> type in the generic <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write"><code>Worksheet::write()</code></a> method.</p>
+<p>Added support for the <code>bool</code> type in the generic [<code>Worksheet::write()</code>] method.</p>
 </li>
 </ul>
 <h2 id="0390---2023-05-23"><a class="header" href="#0390---2023-05-23">[0.39.0] - 2023-05-23</a></h2>
 <h3 id="added-70"><a class="header" href="#added-70">Added</a></h3>
 <ul>
 <li>
-<p>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_row"><code>Worksheet::write_row()</code></a>, <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_column"><code>Worksheet::write_column()</code></a>,
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_row_matrix"><code>Worksheet::write_row_matrix()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_column_matrix"><code>Worksheet::write_column_matrix()</code></a>
+<p>Added [<code>Worksheet::write_row()</code>], [<code>Worksheet::write_column()</code>],
+[<code>Worksheet::write_row_matrix()</code>] and [<code>Worksheet::write_column_matrix()</code>]
 methods to write arrays/iterators of data.</p>
 </li>
 <li>
-<p>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Formula.html"><code>Formula</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Url.html"><code>Url</code></a> types to use with generic <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write"><code>Worksheet::write()</code></a>.</p>
+<p>Added [<code>Formula</code>] and [<code>Url</code>] types to use with generic [<code>Worksheet::write()</code>].</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/16">Feature Request #16</a>.</p>
 </li>
 <li>
@@ -1596,7 +1626,7 @@ methods to write arrays/iterators of data.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/16">Feature Request #16</a>.</p>
 </li>
 <li>
-<p>Renamed/refactored <code>XlsxColor</code> to <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/enum.Color.html"><code>Color</code></a> for API consistency. The
+<p>Renamed/refactored <code>XlsxColor</code> to [<code>Color</code>] for API consistency. The
 <code>XlsxColor</code> type alias is still available for backward compatibility.</p>
 </li>
 </ul>
@@ -1606,25 +1636,25 @@ methods to write arrays/iterators of data.</p>
 <li>
 <p>Added several Chart axis and series methods:</p>
 <ul>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_hidden"><code>ChartAxis::set_hidden()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_label_interval"><code>ChartAxis::set_label_interval()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_label_position"><code>ChartAxis::set_label_position()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_log_base"><code>ChartAxis::set_log_base()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_major_gridlines"><code>ChartAxis::set_major_gridlines()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_major_gridlines_line"><code>ChartAxis::set_major_gridlines_line()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_major_tick_type"><code>ChartAxis::set_major_tick_type()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_major_unit"><code>ChartAxis::set_major_unit()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_max"><code>ChartAxis::set_max()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_min"><code>ChartAxis::set_min()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_minor_gridlines"><code>ChartAxis::set_minor_gridlines()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_minor_gridlines_line"><code>ChartAxis::set_minor_gridlines_line()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_minor_tick_type"><code>ChartAxis::set_minor_tick_type()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_minor_unit"><code>ChartAxis::set_minor_unit()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_position_between_ticks"><code>ChartAxis::set_position_between_ticks()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_reverse"><code>ChartAxis::set_reverse()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartAxis.html#method.set_tick_interval"><code>ChartAxis::set_tick_interval()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartSeries.html#method.set_invert_if_negative"><code>ChartSeries::set_invert_if_negative()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartSeries.html#method.set_invert_if_negative_color"><code>ChartSeries::set_invert_if_negative_color()</code></a></li>
+<li>[<code>ChartAxis::set_hidden()</code>]</li>
+<li>[<code>ChartAxis::set_label_interval()</code>]</li>
+<li>[<code>ChartAxis::set_label_position()</code>]</li>
+<li>[<code>ChartAxis::set_log_base()</code>]</li>
+<li>[<code>ChartAxis::set_major_gridlines()</code>]</li>
+<li>[<code>ChartAxis::set_major_gridlines_line()</code>]</li>
+<li>[<code>ChartAxis::set_major_tick_type()</code>]</li>
+<li>[<code>ChartAxis::set_major_unit()</code>]</li>
+<li>[<code>ChartAxis::set_max()</code>]</li>
+<li>[<code>ChartAxis::set_min()</code>]</li>
+<li>[<code>ChartAxis::set_minor_gridlines()</code>]</li>
+<li>[<code>ChartAxis::set_minor_gridlines_line()</code>]</li>
+<li>[<code>ChartAxis::set_minor_tick_type()</code>]</li>
+<li>[<code>ChartAxis::set_minor_unit()</code>]</li>
+<li>[<code>ChartAxis::set_position_between_ticks()</code>]</li>
+<li>[<code>ChartAxis::set_reverse()</code>]</li>
+<li>[<code>ChartAxis::set_tick_interval()</code>]</li>
+<li>[<code>ChartSeries::set_invert_if_negative()</code>]</li>
+<li>[<code>ChartSeries::set_invert_if_negative_color()</code>]</li>
 </ul>
 </li>
 </ul>
@@ -1633,10 +1663,10 @@ methods to write arrays/iterators of data.</p>
 <ul>
 <li>
 <p>Added font formatting support to chart titles, legends, axes and data labels
-via <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartFont.html"><code>ChartFont</code></a> and various <code>set_font()</code> methods.</p>
+via [<code>ChartFont</code>] and various <code>set_font()</code> methods.</p>
 </li>
 <li>
-<p>Made <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_string"><code>Worksheet::write_string()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write"><code>Worksheet::write()</code></a> more generic via
+<p>Made [<code>Worksheet::write_string()</code>] and [<code>Worksheet::write()</code>] more generic via
 <code>impl Into&lt;String&gt;</code> to allow them to handle <code>&amp;str</code>, <code>&amp;String</code>, <code>String</code>, and
 <code>Cow&lt;&gt;</code> types.</p>
 <p>See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/35">GitHub Feature Request #35</a>.</p>
@@ -1647,10 +1677,10 @@ via <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct
 <h2 id="0360---2023-04-18"><a class="header" href="#0360---2023-04-18">[0.36.0] - 2023-04-18</a></h2>
 <h3 id="added-73"><a class="header" href="#added-73">Added</a></h3>
 <ul>
-<li>Added performance improvement for applications that use a lot of <code>Format</code>
+<li>Added performance improvement for applications that use a lot of [<code>Format</code>]
 objects. <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/30">GitHub Issue #30</a>.</li>
 </ul>
-<h3 id="fixed-27"><a class="header" href="#fixed-27">Fixed</a></h3>
+<h3 id="fixed-28"><a class="header" href="#fixed-28">Fixed</a></h3>
 <ul>
 <li>Fixed issue introduced in v0.34.0 where <code>Rc&lt;&gt;</code> value was blocking <code>Send</code> in
 multithreaded applications. <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/29">GitHub Issue #29</a>.</li>
@@ -1659,7 +1689,7 @@ multithreaded applications. <a href="https://github.com/jmcnamara/rust_xlsxwrite
 <h3 id="added-74"><a class="header" href="#added-74">Added</a></h3>
 <ul>
 <li>Added support for Chart Series data labels including custom data labels. See
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartDataLabel.html"><code>ChartDataLabel</code></a>, <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartSeries.html#method.set_data_label"><code>Chart::series.set_data_label()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartSeries.html#method.set_custom_data_labels"><code>Chart::series.set_custom_data_labels()</code></a>.</li>
+[<code>ChartDataLabel</code>], <a href="crate::ChartSeries::set_data_label"><code>Chart::series.set_data_label()</code></a> and <a href="crate::ChartSeries::set_custom_data_labels"><code>Chart::series.set_custom_data_labels()</code></a>.</li>
 </ul>
 <h2 id="0340---2023-04-12"><a class="header" href="#0340---2023-04-12">[0.34.0] - 2023-04-12</a></h2>
 <h3 id="added-75"><a class="header" href="#added-75">Added</a></h3>
@@ -1675,28 +1705,28 @@ faster than previous versions.</p>
 but is around 1.6x faster for larger files. With this feature enabled it is
 even faster than the native C version libxlsxwriter by around 1.4x for large
 files.</p>
-<p>See also the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/performance/index.html">Performance</a> section of the user guide.</p>
+<p>See also the <a href="crate::performance">Performance</a> section of the user guide.</p>
 </li>
 </ul>
 <h2 id="0330---2023-04-10"><a class="header" href="#0330---2023-04-10">[0.33.0] - 2023-04-10</a></h2>
 <h3 id="added-76"><a class="header" href="#added-76">Added</a></h3>
 <ul>
 <li>
-<p>Added support for formatting and setting chart points via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartPoint.html"><code>ChartPoint</code></a>
+<p>Added support for formatting and setting chart points via the [<code>ChartPoint</code>]
 struct. This is mainly useful as the way of specifying segment colors in Pie
 charts.</p>
 <p>See the updated <a href="https://rustxlsxwriter.github.io/examples/pie_chart.html">Pie Chart</a> example in the user guide.</p>
 </li>
 <li>
-<p>Added support for formatting and setting chart markers via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartMarker.html"><code>ChartMarker</code></a>
+<p>Added support for formatting and setting chart markers via the [<code>ChartMarker</code>]
 struct.</p>
 </li>
 <li>
-<p>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.Chart.html#method.set_rotation"><code>Chart::set_rotation()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.Chart.html#method.set_hole_size"><code>Chart::set_hole_size()</code></a> methods for Pie and Doughnut charts.</p>
+<p>Added [<code>Chart::set_rotation()</code>] and [<code>Chart::set_hole_size()</code>] methods for Pie and Doughnut charts.</p>
 </li>
 <li>
-<p>Added support to differentiate between <code>Color::Default</code> and
-<code>Color::Automatic</code> colors for Excel elements. These are usually equivalent
+<p>Added support to differentiate between [<code>Color::Default</code>] and
+[<code>Color::Automatic</code>] colors for Excel elements. These are usually equivalent
 but there are some cases where the "Automatic" color, which can be set at a
 system level, is different from the Default color.</p>
 </li>
@@ -1704,39 +1734,39 @@ system level, is different from the Default color.</p>
 <h2 id="0320---2023-04-03"><a class="header" href="#0320---2023-04-03">[0.32.0] - 2023-04-03</a></h2>
 <h3 id="added-77"><a class="header" href="#added-77">Added</a></h3>
 <ul>
-<li>Added formatting for the chart title and axes via the the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartFormat.html"><code>ChartFormat</code></a>
+<li>Added formatting for the chart title and axes via the the [<code>ChartFormat</code>]
 struct.</li>
 </ul>
 <h2 id="0310---2023-04-02"><a class="header" href="#0310---2023-04-02">[0.31.0] - 2023-04-02</a></h2>
 <h3 id="added-78"><a class="header" href="#added-78">Added</a></h3>
 <ul>
 <li>Added formatting for the chart area, plot area, and legend via the the
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartFormat.html"><code>ChartFormat</code></a> struct.</li>
+[<code>ChartFormat</code>] struct.</li>
 </ul>
 <h2 id="0300---2023-03-31"><a class="header" href="#0300---2023-03-31">[0.30.0] - 2023-03-31</a></h2>
 <h3 id="added-79"><a class="header" href="#added-79">Added</a></h3>
 <ul>
 <li>
 <p>Added chart formatting for Lines, Borders, Solid fills and Pattern fills via
-the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartFormat.html"><code>ChartFormat</code></a> struct. This is currently only available for chart series
+the [<code>ChartFormat</code>] struct. This is currently only available for chart series
 but it will be extended in the next release for most other chart elements.</p>
 <p>See also the <a href="https://rustxlsxwriter.github.io/examples/chart_pattern.html">Chart Fill Pattern</a> example in the user guide.</p>
 </li>
 <li>
-<p>Added <code>IntoColor</code> trait to allow syntactic shortcuts for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/enum.Color.html"><code>Color</code></a>
+<p>Added <code>IntoColor</code> trait to allow syntactic shortcuts for [<code>Color</code>]
 parameters in methods. So now you can set a RGB color like this
 <code>object.set_color("#FF7F50")</code> instead of the more verbose
 <code>object.set_color(Color::RGB(0xFF7F50))</code>. This addition doesn't require
 any API changes from the end user.</p>
 </li>
 <li>
-<p>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.insert_image_fit_to_cell"><code>Worksheet::insert_image_fit_to_cell()</code></a> method to add an image to a
+<p>Added [<code>Worksheet::insert_image_fit_to_cell()</code>] method to add an image to a
 worksheet and scale it so that it fits in a cell. This method can be useful
 when creating a product spreadsheet with a column of images for each product.</p>
 <p>See also the <a href="https://rustxlsxwriter.github.io/examples/insert_image_to_fit.html">insert_image_to_fit</a> example in the user guide.</p>
 </li>
 <li>
-<p>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartSeries.html#method.set_gap"><code>Chart::series.set_gap()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartSeries.html#method.set_overlap"><code>Chart::series.set_overlap()</code></a> method to control layout
+<p>Added <a href="crate::ChartSeries::set_gap"><code>Chart::series.set_gap()</code></a> and <a href="crate::ChartSeries::set_overlap"><code>Chart::series.set_overlap()</code></a> method to control layout
 of histogram style charts.</p>
 </li>
 </ul>
@@ -1744,32 +1774,32 @@ of histogram style charts.</p>
 <h3 id="added-80"><a class="header" href="#added-80">Added</a></h3>
 <ul>
 <li>
-<p>Added support for resizing and object positioning to the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.Chart.html"><code>Chart</code></a> struct.</p>
+<p>Added support for resizing and object positioning to the [<code>Chart</code>] struct.</p>
 </li>
 <li>
 <p>Added handling for <code>chrono</code> date/time types to the generic
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write"><code>Worksheet::write()</code></a> method.</p>
+[<code>Worksheet::write()</code>] method.</p>
 </li>
 </ul>
 <h2 id="0280---2023-03-14"><a class="header" href="#0280---2023-03-14">[0.28.0] - 2023-03-14</a></h2>
 <h3 id="added-81"><a class="header" href="#added-81">Added</a></h3>
 <ul>
-<li>Added support for positioning or hiding Chart legends. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartLegend.html"><code>ChartLegend</code></a>.</li>
+<li>Added support for positioning or hiding Chart legends. See [<code>ChartLegend</code>].</li>
 </ul>
 <h2 id="0270---2023-03-13"><a class="header" href="#0270---2023-03-13">[0.27.0] - 2023-03-13</a></h2>
 <h3 id="added-82"><a class="header" href="#added-82">Added</a></h3>
 <ul>
 <li>
-<p>Added support for Charts via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.Chart.html"><code>Chart</code></a> struct and the
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.insert_chart"><code>Worksheet::insert_chart()</code></a> method. See also the <a href="https://rustxlsxwriter.github.io/examples/simple_chart.html">Chart Examples</a> in the user
+<p>Added support for Charts via the [<code>Chart</code>] struct and the
+[<code>Worksheet::insert_chart()</code>] method. See also the <a href="https://rustxlsxwriter.github.io/examples/simple_chart.html">Chart Examples</a> in the user
 guide.</p>
 </li>
 <li>
-<p>Added a generic <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write"><code>Worksheet::write()</code></a> method that writes string or number
+<p>Added a generic [<code>Worksheet::write()</code>] method that writes string or number
 types. This will be extended in an upcoming release to provide a single
 <code>write()</code> method for all of the currently supported types.</p>
-<p>It also allows the user to extend <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write"><code>Worksheet::write()</code></a> to handle user defined
-types via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/trait.IntoExcelData.html"><code>IntoExcelData</code></a> trait. See also the <a href="https://rustxlsxwriter.github.io/examples/generic_write.html">Writing Generic data</a>
+<p>It also allows the user to extend [<code>Worksheet::write()</code>] to handle user defined
+types via the [<code>IntoExcelData</code>] trait. See also the <a href="https://rustxlsxwriter.github.io/examples/generic_write.html">Writing Generic data</a>
 example in the user guide.</p>
 </li>
 </ul>
@@ -1804,22 +1834,22 @@ frequency of usage.</p>
 <li>
 <p>The following enums and structs have changed to a more logical naming:</p>
 <div class="table-wrapper"><table><thead><tr><th style="text-align: left">Previous name</th><th style="text-align: left">New name</th></tr></thead><tbody>
-<tr><td style="text-align: left"><code>XlsxAlign</code></td><td style="text-align: left"><code>FormatAlign</code></td></tr>
-<tr><td style="text-align: left"><code>XlsxBorder</code></td><td style="text-align: left"><code>FormatBorder</code></td></tr>
-<tr><td style="text-align: left"><code>XlsxDiagonalBorder</code></td><td style="text-align: left"><code>FormatDiagonalBorder</code></td></tr>
-<tr><td style="text-align: left"><code>XlsxPattern</code></td><td style="text-align: left"><code>FormatPattern</code></td></tr>
-<tr><td style="text-align: left"><code>XlsxScript</code></td><td style="text-align: left"><code>FormatScript</code></td></tr>
-<tr><td style="text-align: left"><code>XlsxUnderline</code></td><td style="text-align: left"><code>FormatUnderline</code></td></tr>
+<tr><td style="text-align: left"><code>XlsxAlign</code></td><td style="text-align: left">[<code>FormatAlign</code>]</td></tr>
+<tr><td style="text-align: left"><code>XlsxBorder</code></td><td style="text-align: left">[<code>FormatBorder</code>]</td></tr>
+<tr><td style="text-align: left"><code>XlsxDiagonalBorder</code></td><td style="text-align: left">[<code>FormatDiagonalBorder</code>]</td></tr>
+<tr><td style="text-align: left"><code>XlsxPattern</code></td><td style="text-align: left">[<code>FormatPattern</code>]</td></tr>
+<tr><td style="text-align: left"><code>XlsxScript</code></td><td style="text-align: left">[<code>FormatScript</code>]</td></tr>
+<tr><td style="text-align: left"><code>XlsxUnderline</code></td><td style="text-align: left">[<code>FormatUnderline</code>]</td></tr>
 <tr><td style="text-align: left"></td><td style="text-align: left"></td></tr>
-<tr><td style="text-align: left"><code>XlsxObjectMovement</code></td><td style="text-align: left"><code>ObjectMovement</code></td></tr>
-<tr><td style="text-align: left"><code>XlsxImagePosition</code></td><td style="text-align: left"><code>HeaderImagePosition</code></td></tr>
+<tr><td style="text-align: left"><code>XlsxObjectMovement</code></td><td style="text-align: left">[<code>ObjectMovement</code>]</td></tr>
+<tr><td style="text-align: left"><code>XlsxImagePosition</code></td><td style="text-align: left">[<code>HeaderImagePosition</code>]</td></tr>
 <tr><td style="text-align: left"></td><td style="text-align: left"></td></tr>
-<tr><td style="text-align: left"><code>ProtectWorksheetOptions</code></td><td style="text-align: left"><code>ProtectionOptions</code></td></tr>
-<tr><td style="text-align: left"><code>Properties</code></td><td style="text-align: left"><code>DocProperties</code></td></tr>
+<tr><td style="text-align: left"><code>ProtectWorksheetOptions</code></td><td style="text-align: left">[<code>ProtectionOptions</code>]</td></tr>
+<tr><td style="text-align: left"><code>Properties</code></td><td style="text-align: left">[<code>DocProperties</code>]</td></tr>
 </tbody></table>
 </div></li>
 <li>
-<p>The <code>DocProperties::set_custom_property()</code> method replaces several type
+<p>The [<code>DocProperties::set_custom_property()</code>] method replaces several type
 specific methods with a single trait based generic method.</p>
 </li>
 </ul>
@@ -1827,8 +1857,8 @@ specific methods with a single trait based generic method.</p>
 <h3 id="added-83"><a class="header" href="#added-83">Added</a></h3>
 <ul>
 <li>
-<p>Added ability to filter columns in <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.autofilter"><code>Worksheet::autofilter()</code></a> ranges via
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.filter_column"><code>Worksheet::filter_column()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.FilterCondition.html"><code>FilterCondition</code></a>.</p>
+<p>Added ability to filter columns in [<code>Worksheet::autofilter()</code>] ranges via
+[<code>Worksheet::filter_column()</code>] and [<code>FilterCondition</code>].</p>
 <p>The library automatically hides any rows that don't match the supplied
 criteria. This is an additional feature that isn't available in the other
 language ports of "xlsxwriter".</p>
@@ -1839,48 +1869,48 @@ language ports of "xlsxwriter".</p>
 <h3 id="added-84"><a class="header" href="#added-84">Added</a></h3>
 <ul>
 <li>Added support for hiding rows and columns (to hide intermediate calculations)
-via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_column_hidden"><code>Worksheet::set_column_hidden()</code></a> and<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_row_hidden"><code>Worksheet::set_row_hidden()</code></a>
+via the [<code>Worksheet::set_column_hidden()</code>] and[<code>Worksheet::set_row_hidden()</code>]
 methods. This is also a required precursor to adding autofilter conditions.</li>
-<li>Added the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/enum.ObjectMovement.html">ObjectMovement</a> enum to control how a worksheet object, such a
+<li>Added the <a href="crate::ObjectMovement">ObjectMovement</a> enum to control how a worksheet object, such a
 an image, moves when the cells underneath it are moved, resized or deleted.</li>
 </ul>
 <h2 id="0230---2023-01-16"><a class="header" href="#0230---2023-01-16">[0.23.0] - 2023-01-16</a></h2>
 <h3 id="added-85"><a class="header" href="#added-85">Added</a></h3>
 <p>Added more page setup methods.</p>
 <ul>
-<li>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_selection"><code>Worksheet::set_selection()</code></a> method to select a cell or range of cells in a worksheet.</li>
-<li>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_top_left_cell"><code>Worksheet::set_top_left_cell()</code></a> method to set the top and leftmost visible cell.</li>
-<li>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_page_breaks"><code>Worksheet::set_page_breaks()</code></a> method to add page breaks to a worksheet.</li>
+<li>Added [<code>Worksheet::set_selection()</code>] method to select a cell or range of cells in a worksheet.</li>
+<li>Added [<code>Worksheet::set_top_left_cell()</code>] method to set the top and leftmost visible cell.</li>
+<li>Added [<code>Worksheet::set_page_breaks()</code>] method to add page breaks to a worksheet.</li>
 </ul>
 <h2 id="0220---2023-01-13"><a class="header" href="#0220---2023-01-13">[0.22.0] - 2023-01-13</a></h2>
 <h3 id="added-86"><a class="header" href="#added-86">Added</a></h3>
 <ul>
 <li>
-<p>Added support for worksheet protection via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.protect"><code>Worksheet::protect()</code></a>,
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.protect_with_password"><code>Worksheet::protect_with_password()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.protect_with_options"><code>Worksheet::protect_with_options()</code></a>.</p>
+<p>Added support for worksheet protection via the [<code>Worksheet::protect()</code>],
+[<code>Worksheet::protect_with_password()</code>] and [<code>Worksheet::protect_with_options()</code>].</p>
 <p>See also the section on <a href="https://rustxlsxwriter.github.io/worksheet/protection.html">Worksheet protection</a> in the user guide.</p>
 </li>
 <li>
 <p>Add option to make the xlsx file read-only when opened by Excel via the
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.read_only_recommended"><code>Workbook::read_only_recommended()</code></a> method.</p>
+[<code>Workbook::read_only_recommended()</code>] method.</p>
 </li>
 </ul>
 <h2 id="0210---2023-01-09"><a class="header" href="#0210---2023-01-09">[0.21.0] - 2023-01-09</a></h2>
 <h3 id="added-87"><a class="header" href="#added-87">Added</a></h3>
 <ul>
 <li>Added support for setting document metadata properties such as Author and
-Creation Date. For more details see <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.DocProperties.html"><code>DocProperties</code></a> and
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.set_properties"><code>workbook::set_properties()</code></a>.</li>
+Creation Date. For more details see [<code>DocProperties</code>] and
+<a href="crate::Workbook::set_properties"><code>workbook::set_properties()</code></a>.</li>
 </ul>
 <h3 id="changed-9"><a class="header" href="#changed-9">Changed</a></h3>
 <ul>
-<li>Change date/time parameters to references in <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_datetime"><code>Worksheet::write_datetime()</code></a>,
+<li>Change date/time parameters to references in [<code>Worksheet::write_datetime()</code>],
 <code>worksheet.write_date()</code> and <code>worksheet.write_time()</code> for consistency.</li>
 </ul>
 <h2 id="0200---2023-01-06"><a class="header" href="#0200---2023-01-06">[0.20.0] - 2023-01-06</a></h2>
 <h3 id="added-88"><a class="header" href="#added-88">Added</a></h3>
 <ul>
-<li>Improved fitting algorithm for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.autofit"><code>Worksheet::autofit()</code></a>. See also the
+<li>Improved fitting algorithm for [<code>Worksheet::autofit()</code>]. See also the
 <a href="https://rustxlsxwriter.github.io/examples/autofit.html">app_autofit</a> sample application.</li>
 </ul>
 <h3 id="changed-10"><a class="header" href="#changed-10">Changed</a></h3>
@@ -1893,11 +1923,11 @@ for consistency with the other language versions of this library.</li>
 <ul>
 <li>
 <p>Added support for created defined variable names at a workbook and worksheet
-level via <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.define_name"><code>Workbook::define_name()</code></a>.</p>
+level via [<code>Workbook::define_name()</code>].</p>
 <p>See also <a href="https://rustxlsxwriter.github.io/examples/defined_names.html">Using defined names</a> in the user guide.</p>
 </li>
 <li>
-<p>Added initial support for autofilters via <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.autofilter"><code>Worksheet::autofilter()</code></a>.</p>
+<p>Added initial support for autofilters via [<code>Worksheet::autofilter()</code>].</p>
 <p>Note, adding filter criteria isn't currently supported. That will be added in
 an upcoming version. See also <a href="https://rustxlsxwriter.github.io/examples/autofilter.html">Adding Autofilters</a> in the user guide.</p>
 </li>
@@ -1907,13 +1937,13 @@ an upcoming version. See also <a href="https://rustxlsxwriter.github.io/examples
 <ul>
 <li>
 <p>Added support for "rich" strings with multiple font formats via
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_rich_string"><code>Worksheet::write_rich_string()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_rich_string_with_format"><code>Worksheet::write_rich_string_with_format()</code></a>.
+[<code>Worksheet::write_rich_string()</code>] and [<code>Worksheet::write_rich_string_with_format()</code>].
 For example, strings like "This is <strong>bold</strong> and this is <em>italic</em>".</p>
 <p>See also the <a href="https://rustxlsxwriter.github.io/examples/rich_strings.html">Rich strings example</a> in the user guide.</p>
 </li>
 </ul>
 <h2 id="0171---2022-12-18"><a class="header" href="#0171---2022-12-18">[0.17.1] - 2022-12-18</a></h2>
-<h3 id="fixed-28"><a class="header" href="#fixed-28">Fixed</a></h3>
+<h3 id="fixed-29"><a class="header" href="#fixed-29">Fixed</a></h3>
 <ul>
 <li>Fixes issue where header image files became corrupt during incremental saves.
 Also fixes similar issues in some formatting code.</li>
@@ -1923,7 +1953,7 @@ Also fixes similar issues in some formatting code.</li>
 <ul>
 <li>
 <p>Added support for images in headers/footers via the
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_header_image"><code>Worksheet::set_header_image()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_footer_image"><code>Worksheet::set_footer_image()</code></a> methods.</p>
+[<code>Worksheet::set_header_image()</code>] and [<code>Worksheet::set_footer_image()</code>] methods.</p>
 <p>See the <a href="https://rustxlsxwriter.github.io/examples/headers.html">Headers and Footers</a> and <a href="https://rustxlsxwriter.github.io/examples/watermark.html">Adding a watermark</a> examples in the user guide.</p>
 </li>
 </ul>
@@ -1937,10 +1967,10 @@ repeated/duplicate image in a workbook.</li>
 <h3 id="added-93"><a class="header" href="#added-93">Added</a></h3>
 <ul>
 <li>
-<p>Added support for images in buffers via <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Image.html#method.new_from_buffer"><code>Image::new_from_buffer()</code></a>.</p>
+<p>Added support for images in buffers via [<code>Image::new_from_buffer()</code>].</p>
 </li>
 <li>
-<p>Added image accessibility features via <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Image.html#method.set_alt_text"><code>Image::set_alt_text()</code></a> and<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Image.html#method.set_decorative"><code>Image::set_decorative()</code></a>.</p>
+<p>Added image accessibility features via [<code>Image::set_alt_text()</code>] and[<code>Image::set_decorative()</code>].</p>
 </li>
 </ul>
 <h2 id="0140---2022-12-05"><a class="header" href="#0140---2022-12-05">[0.14.0] - 2022-12-05</a></h2>
@@ -1948,8 +1978,8 @@ repeated/duplicate image in a workbook.</li>
 <ul>
 <li>
 <p>Added support for inserting images into worksheets with
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.insert_image"><code>Worksheet::insert_image()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.insert_image_with_offset"><code>Worksheet::insert_image_with_offset()</code></a> and
-the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Format.html"><code>Image</code></a> struct.</p>
+[<code>Worksheet::insert_image()</code>] and [<code>Worksheet::insert_image_with_offset()</code>] and
+the [<code>Image</code>] struct.</p>
 <p>See also the <a href="https://rustxlsxwriter.github.io/examples/images.html">images example</a> in the user guide.</p>
 <p>Upcoming versions of the library will support additional image handling
 features such as EMF and WMF formats, removal of duplicate images, hyperlinks
@@ -1958,7 +1988,7 @@ in images and images in headers/footers.</p>
 </ul>
 <h3 id="removed-2"><a class="header" href="#removed-2">Removed</a></h3>
 <ul>
-<li>The <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.save"><code>Workbook::save()</code></a> method has been extended to handle paths or strings.
+<li>The [<code>Workbook::save()</code>] method has been extended to handle paths or strings.
 The <code>workbook.save_to_path()</code> method has been removed. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/pull/15">PR #15</a>.</li>
 </ul>
 <h2 id="0130---2022-11-21"><a class="header" href="#0130---2022-11-21">[0.13.0] - 2022-11-21</a></h2>
@@ -1967,9 +1997,9 @@ The <code>workbook.save_to_path()</code> method has been removed. See <a href="h
 <li>
 <p>Added support for writing hyperlinks in worksheets via the following methods:</p>
 <ul>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_url"><code>Worksheet::write_url()</code></a> to write a link with a default hyperlink format style.</li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_url_with_text"><code>Worksheet::write_url_with_text()</code></a> to add alternative text to the link.</li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_url_with_format"><code>Worksheet::write_url_with_format()</code></a> to add an alternative format to the link.</li>
+<li>[<code>Worksheet::write_url()</code>] to write a link with a default hyperlink format style.</li>
+<li>[<code>Worksheet::write_url_with_text()</code>] to add alternative text to the link.</li>
+<li>[<code>Worksheet::write_url_with_format()</code>] to add an alternative format to the link.</li>
 </ul>
 </li>
 </ul>
@@ -1988,8 +2018,8 @@ The <code>workbook.save_to_path()</code> method has been removed. See <a href="h
 <h2 id="0120---2022-11-06"><a class="header" href="#0120---2022-11-06">[0.12.0] - 2022-11-06</a></h2>
 <h3 id="added-96"><a class="header" href="#added-96">Added</a></h3>
 <ul>
-<li>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.merge_range"><code>Worksheet::merge_range()</code></a> method.</li>
-<li>Added support for Theme colors to <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/enum.Color.html"><code>Color</code></a>. See also <a href="https://rustxlsxwriter.github.io/colors/intro.html">Working with
+<li>Added [<code>Worksheet::merge_range()</code>] method.</li>
+<li>Added support for Theme colors to [<code>Color</code>]. See also <a href="https://rustxlsxwriter.github.io/colors/intro.html">Working with
 Colors</a> in the user guide.</li>
 </ul>
 <h2 id="0110---2022-11-04"><a class="header" href="#0110---2022-11-04">[0.11.0] - 2022-11-04</a></h2>
@@ -1998,11 +2028,11 @@ Colors</a> in the user guide.</li>
 <li>
 <p>Added several worksheet methods for working with worksheet tabs:</p>
 <ul>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_active"><code>Worksheet::set_active()</code></a>: Set the active/visible worksheet.</li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_tab_color"><code>Worksheet::set_tab_color()</code></a>: Set the tab color.</li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_hidden"><code>Worksheet::set_hidden()</code></a>: Hide a worksheet.</li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_selected"><code>Worksheet::set_selected()</code></a>: Set a worksheet as selected.</li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_first_tab"><code>Worksheet::set_first_tab()</code></a>: Set the first visible tab.</li>
+<li>[<code>Worksheet::set_active()</code>]: Set the active/visible worksheet.</li>
+<li>[<code>Worksheet::set_tab_color()</code>]: Set the tab color.</li>
+<li>[<code>Worksheet::set_hidden()</code>]: Hide a worksheet.</li>
+<li>[<code>Worksheet::set_selected()</code>]: Set a worksheet as selected.</li>
+<li>[<code>Worksheet::set_first_tab()</code>]: Set the first visible tab.</li>
 </ul>
 <p>See also <a href="https://rustxlsxwriter.github.io/worksheet/tabs.html">Working with worksheet tabs</a> in the user guide.</p>
 </li>
@@ -2011,11 +2041,11 @@ Colors</a> in the user guide.</li>
 <h3 id="added-98"><a class="header" href="#added-98">Added</a></h3>
 <ul>
 <li>
-<p>Added a simulated <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.autofit"><code>Worksheet::autofit()</code></a> method to automatically adjust
+<p>Added a simulated [<code>Worksheet::autofit()</code>] method to automatically adjust
 the width of columns with data. See also the <a href="https://rustxlsxwriter.github.io/examples/autofit.html">app_autofit</a> sample application.</p>
 </li>
 <li>
-<p>Added the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_freeze_panes"><code>Worksheet::set_freeze_panes()</code></a> method to set "freeze" panes for
+<p>Added the [<code>Worksheet::set_freeze_panes()</code>] method to set "freeze" panes for
 worksheets. See also the <a href="https://rustxlsxwriter.github.io/examples/panes.html">app_panes</a> example application.</p>
 </li>
 </ul>
@@ -2025,8 +2055,8 @@ restructures the Workbook constructor/destructor sequence and introduces a
 <code>save()</code> method to replace <code>close()</code>.</strong></p>
 <h3 id="changed-12"><a class="header" href="#changed-12">Changed</a></h3>
 <ul>
-<li>The <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.new"><code>Workbook::new()</code></a> method no longer takes a filename. Instead the naming
-of the file has move to a <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.save"><code>Workbook::save()</code></a> method which replaces
+<li>The [<code>Workbook::new()</code>] method no longer takes a filename. Instead the naming
+of the file has move to a [<code>Workbook::save()</code>] method which replaces
 <code>workbook.close()</code>.</li>
 </ul>
 <h3 id="added-99"><a class="header" href="#added-99">Added</a></h3>
@@ -2034,14 +2064,14 @@ of the file has move to a <a href="https://docs.rs/rust_xlsxwriter/latest/rust_x
 <li>
 <p>Added new methods to get references to worksheet objects used by the workbook:</p>
 <ul>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.worksheet_from_name"><code>Workbook::worksheet_from_name()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.worksheet_from_index"><code>Workbook::worksheet_from_index()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.worksheets_mut"><code>Workbook::worksheets_mut()</code></a></li>
+<li>[<code>Workbook::worksheet_from_name()</code>]</li>
+<li>[<code>Workbook::worksheet_from_index()</code>]</li>
+<li>[<code>Workbook::worksheets_mut()</code>]</li>
 </ul>
 </li>
 <li>
-<p>Made the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.new"><code>Worksheet::new()</code></a> method public and added the
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.push_worksheet"><code>Workbook::push_worksheet()</code></a> to add Worksheet instances to a Workbook. See
+<p>Made the [<code>Worksheet::new()</code>] method public and added the
+[<code>Workbook::push_worksheet()</code>] to add Worksheet instances to a Workbook. See
 also the <code>rust_xlsxwriter</code> documentation on <a href="https://rustxlsxwriter.github.io/worksheet/create.html">Creating Worksheets</a> and working
 with the borrow checker.</p>
 </li>
@@ -2065,47 +2095,41 @@ with the borrow checker.</p>
 <li>
 <p>Page Setup - Page</p>
 <ul>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_portrait"><code>Worksheet::set_portrait()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_landscape"><code>Worksheet::set_landscape()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_print_scale"><code>Worksheet::set_print_scale()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_print_fit_to_pages"><code>Worksheet::set_print_fit_to_pages()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_print_first_page_number"><code>Worksheet::set_print_first_page_number()</code></a></li>
+<li>[<code>Worksheet::set_portrait()</code>]</li>
+<li>[<code>Worksheet::set_landscape()</code>]</li>
+<li>[<code>Worksheet::set_print_scale()</code>]</li>
+<li>[<code>Worksheet::set_print_fit_to_pages()</code>]</li>
+<li>[<code>Worksheet::set_print_first_page_number()</code>]</li>
 </ul>
 </li>
-</ul>
-<ul>
 <li>
 <p>Page Setup - Margins</p>
 <ul>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_margins"><code>Worksheet::set_margins()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_print_center_horizontally"><code>Worksheet::set_print_center_horizontally()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_print_center_vertically"><code>Worksheet::set_print_center_vertically()</code></a></li>
+<li>[<code>Worksheet::set_margins()</code>]</li>
+<li>[<code>Worksheet::set_print_center_horizontally()</code>]</li>
+<li>[<code>Worksheet::set_print_center_vertically()</code>]</li>
 </ul>
 </li>
-</ul>
-<ul>
 <li>
 <p>Page Setup - Header/Footer</p>
 <ul>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_header"><code>Worksheet::set_header()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_footer"><code>Worksheet::set_footer()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_header_footer_scale_with_doc"><code>Worksheet::set_header_footer_scale_with_doc()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_header_footer_align_with_page"><code>Worksheet::set_header_footer_align_with_page()</code></a></li>
+<li>[<code>Worksheet::set_header()</code>]</li>
+<li>[<code>Worksheet::set_footer()</code>]</li>
+<li>[<code>Worksheet::set_header_footer_scale_with_doc()</code>]</li>
+<li>[<code>Worksheet::set_header_footer_align_with_page()</code>]</li>
 </ul>
 </li>
-</ul>
-<ul>
 <li>
 <p>Page Setup - Sheet</p>
 <ul>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_print_area"><code>Worksheet::set_print_area()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_repeat_rows"><code>Worksheet::set_repeat_rows()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_repeat_columns"><code>Worksheet::set_repeat_columns()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_print_gridlines"><code>Worksheet::set_print_gridlines()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_print_black_and_white"><code>Worksheet::set_print_black_and_white()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_print_draft"><code>Worksheet::set_print_draft()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_print_headings"><code>Worksheet::set_print_headings()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_page_order"><code>Worksheet::set_page_order()</code></a></li>
+<li>[<code>Worksheet::set_print_area()</code>]</li>
+<li>[<code>Worksheet::set_repeat_rows()</code>]</li>
+<li>[<code>Worksheet::set_repeat_columns()</code>]</li>
+<li>[<code>Worksheet::set_print_gridlines()</code>]</li>
+<li>[<code>Worksheet::set_print_black_and_white()</code>]</li>
+<li>[<code>Worksheet::set_print_draft()</code>]</li>
+<li>[<code>Worksheet::set_print_headings()</code>]</li>
+<li>[<code>Worksheet::set_page_order()</code>]</li>
 </ul>
 </li>
 </ul>
@@ -2120,9 +2144,9 @@ Issue #6</a>.</li>
 <li>
 <p>Added more page setup methods:</p>
 <ul>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_header"><code>Worksheet::set_header()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_footer"><code>Worksheet::set_footer()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_margins"><code>Worksheet::set_margins()</code></a></li>
+<li>[<code>Worksheet::set_header()</code>]</li>
+<li>[<code>Worksheet::set_footer()</code>]</li>
+<li>[<code>Worksheet::set_margins()</code>]</li>
 </ul>
 <p>See also the <code>rust_xlsxwriter</code> user documentation on <a href="https://rustxlsxwriter.github.io/worksheet/headers.html">Adding Headers and
 Footers</a>.</p>
@@ -2134,12 +2158,12 @@ Footers</a>.</p>
 <li>
 <p>Added page setup methods:</p>
 <ul>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_zoom"><code>Worksheet::set_zoom()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_landscape"><code>Worksheet::set_landscape()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_paper_size"><code>Worksheet::set_paper_size()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_page_order"><code>Worksheet::set_page_order()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_view_page_layout"><code>Worksheet::set_view_page_layout()</code></a></li>
-<li><a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_view_page_break_preview"><code>Worksheet::set_view_page_break_preview()</code></a></li>
+<li>[<code>Worksheet::set_zoom()</code>]</li>
+<li>[<code>Worksheet::set_landscape()</code>]</li>
+<li>[<code>Worksheet::set_paper_size()</code>]</li>
+<li>[<code>Worksheet::set_page_order()</code>]</li>
+<li>[<code>Worksheet::set_view_page_layout()</code>]</li>
+<li>[<code>Worksheet::set_view_page_break_preview()</code>]</li>
 </ul>
 </li>
 </ul>
@@ -2147,23 +2171,23 @@ Footers</a>.</p>
 <h3 id="added-104"><a class="header" href="#added-104">Added</a></h3>
 <ul>
 <li>Added support for array formulas and dynamic array formulas via
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_array_formula"><code>Worksheet::write_array()</code></a> and
-<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_dynamic_array_formula"><code>Worksheet::write_dynamic_array_formula_with_format()</code></a>.</li>
+<code>Worksheet::write_array()</code> and
+[<code>Worksheet::write_dynamic_array_formula_with_format()</code>].</li>
 </ul>
 <p>See also the <code>rust_xlsxwriter</code> user documentation on <a href="https://rustxlsxwriter.github.io/formulas/dynamic_arrays.html">Dynamic Array support</a>.</p>
 <h2 id="031---2022-10-01"><a class="header" href="#031---2022-10-01">[0.3.1] - 2022-10-01</a></h2>
-<h3 id="fixed-29"><a class="header" href="#fixed-29">Fixed</a></h3>
+<h3 id="fixed-30"><a class="header" href="#fixed-30">Fixed</a></h3>
 <ul>
 <li>Fixed minor crate issue.</li>
 </ul>
 <h2 id="030---2022-10-01"><a class="header" href="#030---2022-10-01">[0.3.0] - 2022-10-01</a></h2>
 <h3 id="added-105"><a class="header" href="#added-105">Added</a></h3>
 <ul>
-<li>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_boolean"><code>Worksheet::write_boolean_with_format()</code></a> method to support writing Excel boolean
+<li>Added [<code>Worksheet::write_boolean_with_format()</code>] method to support writing Excel boolean
 values.</li>
 </ul>
 <h2 id="021---2022-09-22"><a class="header" href="#021---2022-09-22">[0.2.1] - 2022-09-22</a></h2>
-<h3 id="fixed-30"><a class="header" href="#fixed-30">Fixed</a></h3>
+<h3 id="fixed-31"><a class="header" href="#fixed-31">Fixed</a></h3>
 <ul>
 <li>Fixed some minor crate/publishing issues.</li>
 </ul>
