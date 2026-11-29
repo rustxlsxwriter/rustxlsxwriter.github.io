@@ -14,7 +14,8 @@ endif
 
 # Copy the built html.
 all:
-	$(Q)mdbook build ../mdbook_rust_xlsxwriter
+	$(Q)cd ../rust_xlsxwriter && cargo doc --no-deps
+	$(Q)cd ../mdbook_rust_xlsxwriter && mdbook build
 	$(Q)cp -r ../mdbook_rust_xlsxwriter/book/* .
 
 update_images:
