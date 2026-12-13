@@ -175,8 +175,75 @@
                     <main>
                         <h1 id="release-notes"><a class="header" href="#release-notes">Release Notes</a></h1>
 <p>This section show the feature additions, changes and bug fixes in rust_xlsxwriter.</p>
-<h2 id="01050---2026-11-29"><a class="header" href="#01050---2026-11-29">[0.105.0] - 2026-11-29</a></h2>
+<h2 id="01060---unreleased"><a class="header" href="#01060---unreleased">[0.106.0] - Unreleased</a></h2>
+<h3 id="added"><a class="header" href="#added">Added</a></h3>
+<ul>
+<li>
+<p>Added support for newer Excel future and dynamic functions such as
+<code>REGEXTEST()</code>, <code>REGEXEXTRACT()</code>, <code>GROUPBY()</code> and <code>TRIMRANGE()</code>.</p>
+</li>
+<li>
+<p>Added support for Excel trim range references such as <code>A1:.A10</code>.</p>
+</li>
+</ul>
 <h3 id="fixed"><a class="header" href="#fixed">Fixed</a></h3>
+<ul>
+<li>
+<p>Fixed <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.group_rows_collapsed"><code>Worksheet::group_rows_collapsed()</code></a> and
+<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.group_columns_collapsed"><code>Worksheet::group_columns_collapsed()</code></a> to set the collapsed property
+correctly when used with <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.group_symbols_above"><code>Worksheet::group_symbols_above()</code></a> or
+<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.group_symbols_to_left"><code>Worksheet::group_symbols_to_left()</code></a>. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/231">Issue #231</a>.</p>
+</li>
+<li>
+<p>Fixed the range checks for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/enum.ChartTrendlineType.html#variant.Polynomial"><code>ChartTrendlineType::Polynomial</code></a> (order 2-6) and
+<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/enum.ChartTrendlineType.html#variant.MovingAverage"><code>ChartTrendlineType::MovingAverage</code></a> (period 2-255). See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/232">Issue #232</a>.</p>
+</li>
+<li>
+<p>Fixed <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Formula.html"><code>Formula</code></a> to keep the closing brace of formulas that end in an array
+constant, like <code>={1,2,3}</code>. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/233">Issue #233</a>.</p>
+</li>
+<li>
+<p>Fixed <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.insert_image_fit_to_cell_centered"><code>Worksheet::insert_image_fit_to_cell_centered()</code></a> overflow when the
+row or column is hidden or has zero size. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/234">Issue #234</a>.</p>
+</li>
+<li>
+<p>Fixed the icon set and VBA name error messages to show the values instead of
+the <code>{}</code> placeholders. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/235">Issue #235</a>.</p>
+</li>
+<li>
+<p>Fixed issue in <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_print_first_page_number"><code>Worksheet::set_print_first_page_number()</code></a>. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/236">Issue #236</a>.</p>
+</li>
+<li>
+<p>Fixed <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_header"><code>Worksheet::set_header()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_footer"><code>Worksheet::set_footer()</code></a> to keep
+escaped codes like <code>&amp;&amp;[Page]</code> as literal text. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/237">Issue #237</a>.</p>
+</li>
+<li>
+<p>Fixed <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_first_tab"><code>Worksheet::set_first_tab()</code></a> to unhide a hidden worksheet. See
+<a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/238">Issue #238</a>.</p>
+</li>
+<li>
+<p>Fixed <code>f64</code> formatting in custom document properties. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/239">Issue #239</a>.</p>
+</li>
+<li>
+<p>Fixed <code>_xHHHH_</code> escaping in the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.DocProperties.html#method.set_hyperlink_base"><code>DocProperties::set_hyperlink_base()</code></a>
+document property, and some other locations. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/240">Issue #240</a>.</p>
+</li>
+<li>
+<p>Fixed the worksheet outline level when <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.group_rows"><code>Worksheet::group_rows()</code></a> or
+<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.group_columns"><code>Worksheet::group_columns()</code></a> is used on rows or columns without other
+settings. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/241">Issue #241</a>.</p>
+</li>
+<li>
+<p>Fixed <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartRange.html#method.new_from_string"><code>ChartRange::new_from_string()</code></a> to reject invalid cell references.
+See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/242">Issue #242</a>.</p>
+</li>
+<li>
+<p>Fixed <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.Chart.html#method.validate"><code>Chart::validate()</code></a> to also validate the secondary chart in a
+<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.Chart.html#method.combine"><code>Chart::combine()</code></a> chart. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/243">Issue #243</a>.</p>
+</li>
+</ul>
+<h2 id="01050---2026-11-29"><a class="header" href="#01050---2026-11-29">[0.105.0] - 2026-11-29</a></h2>
+<h3 id="fixed-1"><a class="header" href="#fixed-1">Fixed</a></h3>
 <ul>
 <li>
 <p>Improved <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.autofit"><code>Worksheet::autofit()</code></a> performance for worksheets with sparse data.
@@ -212,7 +279,7 @@ rule types.</p>
 </li>
 </ul>
 <h2 id="01040---2026-11-22"><a class="header" href="#01040---2026-11-22">[0.104.0] - 2026-11-22</a></h2>
-<h3 id="added"><a class="header" href="#added">Added</a></h3>
+<h3 id="added-1"><a class="header" href="#added-1">Added</a></h3>
 <ul>
 <li>
 <p>Added support for custom ribbon UI XML files via the
@@ -221,7 +288,7 @@ rule types.</p>
 </li>
 </ul>
 <h2 id="01030---2026-11-18"><a class="header" href="#01030---2026-11-18">[0.103.0] - 2026-11-18</a></h2>
-<h3 id="added-1"><a class="header" href="#added-1">Added</a></h3>
+<h3 id="added-2"><a class="header" href="#added-2">Added</a></h3>
 <ul>
 <li>
 <p>Added support for worksheet pivot tables via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.PivotTable.html"><code>PivotTable</code></a> struct and the
@@ -249,7 +316,7 @@ releases without further breaking changes.</p>
 <p>Updated the optional <code>jiff</code> dependency to v1.0. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/pull/222">PR #222</a>.</p>
 </li>
 </ul>
-<h3 id="fixed-1"><a class="header" href="#fixed-1">Fixed</a></h3>
+<h3 id="fixed-2"><a class="header" href="#fixed-2">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed the escaping of control characters in XML attributes (these are possible
@@ -289,12 +356,12 @@ truncated an existing file. See <a href="https://github.com/jmcnamara/rust_xlsxw
 </li>
 </ul>
 <h2 id="01020---2026-10-29"><a class="header" href="#01020---2026-10-29">[0.102.0] - 2026-10-29</a></h2>
-<h3 id="added-2"><a class="header" href="#added-2">Added</a></h3>
+<h3 id="added-3"><a class="header" href="#added-3">Added</a></h3>
 <ul>
 <li>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.set_tab_ratio"><code>Workbook::set_tab_ratio()</code></a> to set the ratio between the worksheet tabs
 and the horizontal scroll bar.</li>
 </ul>
-<h3 id="fixed-2"><a class="header" href="#fixed-2">Fixed</a></h3>
+<h3 id="fixed-3"><a class="header" href="#fixed-3">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed conditional format rule priorities when a range is repeated after a
@@ -332,7 +399,7 @@ added in the previous release to <code>XlsxError::TempFileError(PathBuf, std::io
 <code>Error::source()</code>. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/213">Issue #213</a>.</p>
 </li>
 </ul>
-<h3 id="added-3"><a class="header" href="#added-3">Added</a></h3>
+<h3 id="added-4"><a class="header" href="#added-4">Added</a></h3>
 <ul>
 <li>Also added <code>Error::source()</code> support for the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/enum.XlsxError.html#variant.IoError"><code>XlsxError::IoError</code></a>,
 <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/enum.XlsxError.html#variant.ZipError"><code>XlsxError::ZipError</code></a> and <code>XlsxError::PolarsError</code> variants. This allows the
@@ -358,7 +425,7 @@ mainly due to performance improvements in the <code>zip</code> crate and its def
 zlib-rs backend.</p>
 </li>
 </ul>
-<h3 id="added-4"><a class="header" href="#added-4">Added</a></h3>
+<h3 id="added-5"><a class="header" href="#added-5">Added</a></h3>
 <ul>
 <li>
 <p>Updated the <code>zip</code> dependency to v9.0. All previous v8.x <code>zip</code> versions were
@@ -384,7 +451,7 @@ a zero in cells that have zero value". See <a href="https://github.com/jmcnamara
 <img src="https://rustxlsxwriter.github.io/images/worksheet_set_hidden_zeros.png">
 </li>
 </ul>
-<h3 id="fixed-3"><a class="header" href="#fixed-3">Fixed</a></h3>
+<h3 id="fixed-4"><a class="header" href="#fixed-4">Fixed</a></h3>
 <ul>
 <li>
 <p>Improved the performance of setting column properties for a large range of
@@ -416,7 +483,7 @@ See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/202">Issue #202
 default native Rust zlib-rs backend and is now around 1.2 times slower.</li>
 </ul>
 <h2 id="0991---2026-09-14"><a class="header" href="#0991---2026-09-14">[0.99.1] - 2026-09-14</a></h2>
-<h3 id="fixed-4"><a class="header" href="#fixed-4">Fixed</a></h3>
+<h3 id="fixed-5"><a class="header" href="#fixed-5">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where formatting wasn't applied to dynamic formulas.
@@ -431,7 +498,7 @@ See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/190">Issue #190
 unique to each other as well as within their own namespaces. Also added checks
 to ensure this. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/189">Issue #189</a>.</li>
 </ul>
-<h3 id="fixed-5"><a class="header" href="#fixed-5">Fixed</a></h3>
+<h3 id="fixed-6"><a class="header" href="#fixed-6">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue in <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/utility/fn.quote_sheet_name.html"><code>utility::quote_sheet_name()</code></a> to avoid incorrectly matching
@@ -442,7 +509,7 @@ names like <code>Q.1</code> as cell references. See <a href="https://github.com/
 <code>'Sheet 1'!Name</code> were not split correctly. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/189">Issue #189</a>.</p>
 </li>
 </ul>
-<h3 id="added-5"><a class="header" href="#added-5">Added</a></h3>
+<h3 id="added-6"><a class="header" href="#added-6">Added</a></h3>
 <ul>
 <li>
 <p>Added additional validation checks for Table names and Defined names to more
@@ -450,7 +517,7 @@ closely match Excel's requirements. See <a href="https://github.com/jmcnamara/ru
 </li>
 </ul>
 <h2 id="0982---2026-08-17"><a class="header" href="#0982---2026-08-17">[0.98.2] - 2026-08-17</a></h2>
-<h3 id="fixed-6"><a class="header" href="#fixed-6">Fixed</a></h3>
+<h3 id="fixed-7"><a class="header" href="#fixed-7">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where an empty sheet or variable name in <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.define_name"><code>Workbook::define_name()</code></a>
@@ -466,7 +533,7 @@ reading the image dimensions. See <a href="https://github.com/jmcnamara/rust_xls
 </li>
 </ul>
 <h2 id="0981---2026-08-15"><a class="header" href="#0981---2026-08-15">[0.98.1] - 2026-08-15</a></h2>
-<h3 id="fixed-7"><a class="header" href="#fixed-7">Fixed</a></h3>
+<h3 id="fixed-8"><a class="header" href="#fixed-8">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed an issue where sparklines and conditional formatting data bars on the
@@ -474,13 +541,13 @@ same worksheet caused an XML error. See <a href="https://github.com/jmcnamara/ru
 </li>
 </ul>
 <h2 id="0980---2026-08-15"><a class="header" href="#0980---2026-08-15">[0.98.0] - 2026-08-15</a></h2>
-<h3 id="added-6"><a class="header" href="#added-6">Added</a></h3>
+<h3 id="added-7"><a class="header" href="#added-7">Added</a></h3>
 <ul>
 <li>Updated optional <code>polars</code> dependency to v0.55 to allow a similar update in the
 <a href="https://crates.io/crates/polars_excel_writer"><code>polars_excel_writer</code></a> crate.</li>
 </ul>
 <h2 id="0971---2026-08-05"><a class="header" href="#0971---2026-08-05">[0.97.1] - 2026-08-05</a></h2>
-<h3 id="fixed-8"><a class="header" href="#fixed-8">Fixed</a></h3>
+<h3 id="fixed-9"><a class="header" href="#fixed-9">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where using <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_tab_color"><code>Worksheet::set_tab_color()</code></a> and
@@ -489,14 +556,14 @@ Excel file due to an XML element ordering issue. See <a href="https://github.com
 </li>
 </ul>
 <h2 id="0970---2026-07-30"><a class="header" href="#0970---2026-07-30">[0.97.0] - 2026-07-30</a></h2>
-<h3 id="added-7"><a class="header" href="#added-7">Added</a></h3>
+<h3 id="added-8"><a class="header" href="#added-8">Added</a></h3>
 <ul>
 <li>
 <p>Updated <code>zip</code> dependency to v8.3 to pick up two upstream fixes for ZIP64
 "large file" handling. This requires a MSRV of 1.88.0. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/183">Issue #183</a>.</p>
 </li>
 </ul>
-<h3 id="fixed-9"><a class="header" href="#fixed-9">Fixed</a></h3>
+<h3 id="fixed-10"><a class="header" href="#fixed-10">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where serializing a struct containing a map field returned an
@@ -517,7 +584,7 @@ panic.</p>
 </li>
 </ul>
 <h2 id="0960---2026-07-01"><a class="header" href="#0960---2026-07-01">[0.96.0] - 2026-07-01</a></h2>
-<h3 id="added-8"><a class="header" href="#added-8">Added</a></h3>
+<h3 id="added-9"><a class="header" href="#added-9">Added</a></h3>
 <ul>
 <li>
 <p>Dropped the <code>Seek</code> trait requirement from the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.save_to_writer"><code>Workbook::save_to_writer()</code></a>
@@ -532,7 +599,7 @@ the <a href="https://crates.io/crates/polars_excel_writer"><code>polars_excel_wr
 </li>
 </ul>
 <h2 id="0950---2026-05-09"><a class="header" href="#0950---2026-05-09">[0.95.0] - 2026-05-09</a></h2>
-<h3 id="added-9"><a class="header" href="#added-9">Added</a></h3>
+<h3 id="added-10"><a class="header" href="#added-10">Added</a></h3>
 <ul>
 <li>
 <p>Added an optional dependency on the <a href="https://docs.rs/zmij/latest/zmij/index.html">zmij</a> crate to speed up writing numeric
@@ -545,7 +612,7 @@ favour of the <code>zmij</code> feature/crate.</p>
 </li>
 </ul>
 <h2 id="0941---2026-05-06"><a class="header" href="#0941---2026-05-06">[0.94.1] - 2026-05-06</a></h2>
-<h3 id="fixed-10"><a class="header" href="#fixed-10">Fixed</a></h3>
+<h3 id="fixed-11"><a class="header" href="#fixed-11">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where escaped URLs were double escaped due to case-sensitivity.</p>
@@ -557,13 +624,13 @@ favour of the <code>zmij</code> feature/crate.</p>
 </li>
 </ul>
 <h2 id="0940---2026-02-28"><a class="header" href="#0940---2026-02-28">[0.94.0] - 2026-02-28</a></h2>
-<h3 id="added-10"><a class="header" href="#added-10">Added</a></h3>
+<h3 id="added-11"><a class="header" href="#added-11">Added</a></h3>
 <ul>
 <li>Updated optional <code>polars</code> dependency to v0.53 to allow a similar update in the
 <a href="https://crates.io/crates/polars_excel_writer"><code>polars_excel_writer</code></a> crate.</li>
 </ul>
 <h2 id="0930---2026-01-27"><a class="header" href="#0930---2026-01-27">[0.93.0] - 2026-01-27</a></h2>
-<h3 id="added-11"><a class="header" href="#added-11">Added</a></h3>
+<h3 id="added-12"><a class="header" href="#added-12">Added</a></h3>
 <ul>
 <li>
 <p>Added support for autofitting formatted numbers and dates like <code>$1,000,000.00</code>
@@ -594,7 +661,7 @@ bound column width when autofitting long strings. This replaces the deprecated
 with <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_autofit_max_width"><code>Worksheet::set_autofit_max_width()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.autofit"><code>Worksheet::autofit()</code></a></li>
 </ul>
 <h2 id="0924---2026-01-24"><a class="header" href="#0924---2026-01-24">[0.92.4] - 2026-01-24</a></h2>
-<h3 id="fixed-11"><a class="header" href="#fixed-11">Fixed</a></h3>
+<h3 id="fixed-12"><a class="header" href="#fixed-12">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where XML escape-like strings, such as <code>_x1234</code> were being doubly
@@ -606,12 +673,12 @@ escaped, inadvertently.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/168">Issue #168</a>.</p>
 </li>
 </ul>
-<h3 id="added-12"><a class="header" href="#added-12">Added</a></h3>
+<h3 id="added-13"><a class="header" href="#added-13">Added</a></h3>
 <ul>
 <li>Updated <code>zip</code> dependency to v7.0.</li>
 </ul>
 <h2 id="0923---2026-01-06"><a class="header" href="#0923---2026-01-06">[0.92.3] - 2026-01-06</a></h2>
-<h3 id="fixed-12"><a class="header" href="#fixed-12">Fixed</a></h3>
+<h3 id="fixed-13"><a class="header" href="#fixed-13">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed floating-point precision issue in <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.insert_image_fit_to_cell_centered"><code>Worksheet::insert_image_fit_to_cell_centered()</code></a>.</p>
@@ -619,13 +686,13 @@ escaped, inadvertently.</p>
 </li>
 </ul>
 <h2 id="0922---2025-11-19"><a class="header" href="#0922---2025-11-19">[0.92.2] - 2025-11-19</a></h2>
-<h3 id="added-13"><a class="header" href="#added-13">Added</a></h3>
+<h3 id="added-14"><a class="header" href="#added-14">Added</a></h3>
 <ul>
 <li>Added support for custom theme files using <code>.thmx</code> and <code>.xlsx</code> files as well
 as the previously supported <code>theme.xml</code> file. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.use_custom_theme"><code>Workbook::use_custom_theme()</code></a>.</li>
 </ul>
 <h2 id="0921---2025-11-17"><a class="header" href="#0921---2025-11-17">[0.92.1] - 2025-11-17</a></h2>
-<h3 id="added-14"><a class="header" href="#added-14">Added</a></h3>
+<h3 id="added-15"><a class="header" href="#added-15">Added</a></h3>
 <ul>
 <li>
 <p>Updated <code>zip</code> dependency to v6.0. This requires a MSRV of 1.83.0.</p>
@@ -635,7 +702,7 @@ as the previously supported <code>theme.xml</code> file. See <a href="https://do
 </li>
 </ul>
 <h2 id="0920---2025-11-12"><a class="header" href="#0920---2025-11-12">[0.92.0] - 2025-11-12</a></h2>
-<h3 id="added-15"><a class="header" href="#added-15">Added</a></h3>
+<h3 id="added-16"><a class="header" href="#added-16">Added</a></h3>
 <p>This release adds several features related to setting themes and default fonts.</p>
 <ul>
 <li>
@@ -660,7 +727,7 @@ See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/str
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/158">Request #158</a>.</p>
 </li>
 </ul>
-<h3 id="fixed-13"><a class="header" href="#fixed-13">Fixed</a></h3>
+<h3 id="fixed-14"><a class="header" href="#fixed-14">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where setting a custom row height in character units wasn't
@@ -669,7 +736,7 @@ rounded to the nearest pixel.</p>
 </li>
 </ul>
 <h2 id="0910---2025-10-29"><a class="header" href="#0910---2025-10-29">[0.91.0] - 2025-10-29</a></h2>
-<h3 id="added-16"><a class="header" href="#added-16">Added</a></h3>
+<h3 id="added-17"><a class="header" href="#added-17">Added</a></h3>
 <ul>
 <li>
 <p>Added support for chart clustered/2D categories. See the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/cookbook/index.html#chart-clustered-categories">Clustered Chart</a> cookbook example.</p>
@@ -694,13 +761,13 @@ image to a cell and also center it.</p>
 </li>
 </ul>
 <h2 id="0902---2025-09-26"><a class="header" href="#0902---2025-09-26">[0.90.2] - 2025-09-26</a></h2>
-<h3 id="added-17"><a class="header" href="#added-17">Added</a></h3>
+<h3 id="added-18"><a class="header" href="#added-18">Added</a></h3>
 <ul>
 <li>Made <code>Formula::escape_table_functions()</code> method public. This is to allow third
 party wrappers like <code>polars_excel_writer</code> to escape table functions.</li>
 </ul>
 <h2 id="0901---2025-09-17"><a class="header" href="#0901---2025-09-17">[0.90.1] - 2025-09-17</a></h2>
-<h3 id="added-18"><a class="header" href="#added-18">Added</a></h3>
+<h3 id="added-19"><a class="header" href="#added-19">Added</a></h3>
 <ul>
 <li>
 <p>Added the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_zoom_to_fit"><code>Worksheet::set_zoom_to_fit()</code></a> method for chartsheets. It ensures
@@ -712,12 +779,12 @@ that a chartsheet is zoomed automatically by Excel when the window is resized.</
 </li>
 </ul>
 <h2 id="0900---2025-08-13"><a class="header" href="#0900---2025-08-13">[0.90.0] - 2025-08-13</a></h2>
-<h3 id="added-19"><a class="header" href="#added-19">Added</a></h3>
+<h3 id="added-20"><a class="header" href="#added-20">Added</a></h3>
 <ul>
 <li>Updated optional <code>polars</code> dependency to v0.50, mainly for <code>polar_excel_writer</code>.</li>
 </ul>
 <h2 id="0891---2025-07-10"><a class="header" href="#0891---2025-07-10">[0.89.1] - 2025-07-10</a></h2>
-<h3 id="fixed-14"><a class="header" href="#fixed-14">Fixed</a></h3>
+<h3 id="fixed-15"><a class="header" href="#fixed-15">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_selection"><code>Worksheet::set_selection()</code></a> and
@@ -726,19 +793,19 @@ that a chartsheet is zoomed automatically by Excel when the window is resized.</
 </li>
 </ul>
 <h2 id="0890---2025-06-29"><a class="header" href="#0890---2025-06-29">[0.89.0] - 2025-06-29</a></h2>
-<h3 id="added-20"><a class="header" href="#added-20">Added</a></h3>
+<h3 id="added-21"><a class="header" href="#added-21">Added</a></h3>
 <ul>
 <li>Updated optional <code>polars</code> dependency to v0.49.</li>
 </ul>
 <h2 id="0881---2025-06-28"><a class="header" href="#0881---2025-06-28">[0.88.1] - 2025-06-28</a></h2>
-<h3 id="fixed-15"><a class="header" href="#fixed-15">Fixed</a></h3>
+<h3 id="fixed-16"><a class="header" href="#fixed-16">Fixed</a></h3>
 <ul>
 <li>Fixed the way that the <code>zlib</code> feature is enabled. This doesn't affect
 <code>rust_xlsxwriter</code> but fixes optional enabling via Cargo <code>[features]</code> for third
 party libraries such as <a href="https://crates.io/crates/polars_excel_writer"><code>polars_excel_writer</code></a>.</li>
 </ul>
 <h2 id="0880---2025-06-07"><a class="header" href="#0880---2025-06-07">[0.88.0] - 2025-06-07</a></h2>
-<h3 id="added-21"><a class="header" href="#added-21">Added</a></h3>
+<h3 id="added-22"><a class="header" href="#added-22">Added</a></h3>
 <ul>
 <li>
 <p>Added <code>jiff</code> feature flag to allow support for <a href="https://docs.rs/jiff/latest/jiff"><code>Jiff</code></a> civil date and time
@@ -765,7 +832,7 @@ and replaced by <code>Utility::serialize_option_datetime_to_excel()</code> which
 </li>
 </ul>
 <h2 id="0870---2025-05-15"><a class="header" href="#0870---2025-05-15">[0.87.0] - 2025-05-15</a></h2>
-<h3 id="fixed-16"><a class="header" href="#fixed-16">Fixed</a></h3>
+<h3 id="fixed-17"><a class="header" href="#fixed-17">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed yanked zip.rs dependency.</p>
@@ -773,7 +840,7 @@ and replaced by <code>Utility::serialize_option_datetime_to_excel()</code> which
 </li>
 </ul>
 <h2 id="0861---2025-04-25"><a class="header" href="#0861---2025-04-25">[0.86.1] - 2025-04-25</a></h2>
-<h3 id="fixed-17"><a class="header" href="#fixed-17">Fixed</a></h3>
+<h3 id="fixed-18"><a class="header" href="#fixed-18">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where the incorrect image was displayed when images were used in
@@ -782,7 +849,7 @@ headers and in cells in separate worksheets.</p>
 </li>
 </ul>
 <h2 id="0860---2025-04-17"><a class="header" href="#0860---2025-04-17">[0.86.0] - 2025-04-17</a></h2>
-<h3 id="added-22"><a class="header" href="#added-22">Added</a></h3>
+<h3 id="added-23"><a class="header" href="#added-23">Added</a></h3>
 <ul>
 <li>
 <p>Enabled <code>sync</code> for the internal components of <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html"><code>Worksheet</code></a> to allow it to by
@@ -791,7 +858,7 @@ headers and in cells in separate worksheets.</p>
 </li>
 </ul>
 <h2 id="0850---2025-03-26"><a class="header" href="#0850---2025-03-26">[0.85.0] - 2025-03-26</a></h2>
-<h3 id="added-23"><a class="header" href="#added-23">Added</a></h3>
+<h3 id="added-24"><a class="header" href="#added-24">Added</a></h3>
 <ul>
 <li>
 <p>Added support for setting a custom temp file directory when using the
@@ -802,7 +869,7 @@ of <code>constant_memory</code> mode).</p>
 </li>
 </ul>
 <h2 id="0842---2025-03-24"><a class="header" href="#0842---2025-03-24">[0.84.2] - 2025-03-24</a></h2>
-<h3 id="fixed-18"><a class="header" href="#fixed-18">Fixed</a></h3>
+<h3 id="fixed-19"><a class="header" href="#fixed-19">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue when handling Unicode escapes in strings that don't occur at
@@ -810,12 +877,12 @@ character boundaries.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/141">Issue #141</a>.</p>
 </li>
 </ul>
-<h3 id="added-24"><a class="header" href="#added-24">Added</a></h3>
+<h3 id="added-25"><a class="header" href="#added-25">Added</a></h3>
 <ul>
 <li>Updated <code>zip.rs</code> version to v2.5.x.</li>
 </ul>
 <h2 id="0841---2025-03-17"><a class="header" href="#0841---2025-03-17">[0.84.1] - 2025-03-17</a></h2>
-<h3 id="added-25"><a class="header" href="#added-25">Added</a></h3>
+<h3 id="added-26"><a class="header" href="#added-26">Added</a></h3>
 <ul>
 <li>
 <p>Added <code>serde</code> serialization support for enum values.</p>
@@ -824,7 +891,7 @@ character boundaries.</p>
 </li>
 </ul>
 <h2 id="0840---2025-02-10"><a class="header" href="#0840---2025-02-10">[0.84.0] - 2025-02-10</a></h2>
-<h3 id="added-26"><a class="header" href="#added-26">Added</a></h3>
+<h3 id="added-27"><a class="header" href="#added-27">Added</a></h3>
 <ul>
 <li>
 <p>Added support for merging Formats via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Format.html#method.merge"><code>Format::merge()</code></a> method.</p>
@@ -845,7 +912,7 @@ reference to an Excel "<code>Sheet1!$A$1:$B$1</code>" style absolute range strin
 </li>
 </ul>
 <h2 id="0830---2025-02-04"><a class="header" href="#0830---2025-02-04">[0.83.0] - 2025-02-04</a></h2>
-<h3 id="added-27"><a class="header" href="#added-27">Added</a></h3>
+<h3 id="added-28"><a class="header" href="#added-28">Added</a></h3>
 <ul>
 <li>
 <p>Added support for worksheet outline groupings.</p>
@@ -876,7 +943,7 @@ these errors can be ignored by using <a href="https://docs.rs/rust_xlsxwriter/la
 </li>
 </ul>
 <h2 id="0820---2025-01-29"><a class="header" href="#0820---2025-01-29">[0.82.0] - 2025-01-29</a></h2>
-<h3 id="added-28"><a class="header" href="#added-28">Added</a></h3>
+<h3 id="added-29"><a class="header" href="#added-29">Added</a></h3>
 <ul>
 <li>
 <p>Added support for checkboxes via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.insert_checkbox"><code>Worksheet::insert_checkbox()</code></a> method.</p>
@@ -902,7 +969,7 @@ string values. See:</p>
 </li>
 </ul>
 <h2 id="0810---2025-01-18"><a class="header" href="#0810---2025-01-18">[0.81.0] - 2025-01-18</a></h2>
-<h3 id="added-29"><a class="header" href="#added-29">Added</a></h3>
+<h3 id="added-30"><a class="header" href="#added-30">Added</a></h3>
 <ul>
 <li>
 <p>Added the optional crate feature <code>rust_decimal</code>  to allow writing the
@@ -923,7 +990,7 @@ long strings with an upper limit for readability.</p>
 </li>
 </ul>
 <h2 id="0800---2024-12-07"><a class="header" href="#0800---2024-12-07">[0.80.0] - 2024-12-07</a></h2>
-<h3 id="fixed-19"><a class="header" href="#fixed-19">Fixed</a></h3>
+<h3 id="fixed-20"><a class="header" href="#fixed-20">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where unnecessary heap memory was being used to zip worksheets in
@@ -932,7 +999,7 @@ that mode/feature.</p>
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/120">Issue #120</a></p>
 </li>
 </ul>
-<h3 id="added-30"><a class="header" href="#added-30">Added</a></h3>
+<h3 id="added-31"><a class="header" href="#added-31">Added</a></h3>
 <ul>
 <li>
 <p>Added the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/utility/fn.cell_autofit_width.html"><code>utility::cell_autofit_width()</code></a> function to allow users to
@@ -945,7 +1012,7 @@ auto-fit functionality with additional logic.</p>
 </li>
 </ul>
 <h2 id="0794---2024-11-18"><a class="header" href="#0794---2024-11-18">[0.79.4] - 2024-11-18</a></h2>
-<h3 id="fixed-20"><a class="header" href="#fixed-20">Fixed</a></h3>
+<h3 id="fixed-21"><a class="header" href="#fixed-21">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue when handling PNG images with 0 DPI but with DPI units set.</p>
@@ -953,7 +1020,7 @@ auto-fit functionality with additional logic.</p>
 </li>
 </ul>
 <h2 id="0793---2024-11-15"><a class="header" href="#0793---2024-11-15">[0.79.3] - 2024-11-15</a></h2>
-<h3 id="added-31"><a class="header" href="#added-31">Added</a></h3>
+<h3 id="added-32"><a class="header" href="#added-32">Added</a></h3>
 <ul>
 <li>
 <p>Made the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.FilterData.html#method.new_string_and_criteria"><code>FilterData::new_string_and_criteria()</code></a> and
@@ -962,7 +1029,7 @@ implement the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/tr
 <p><a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/115">Request #115</a></p>
 </li>
 </ul>
-<h3 id="fixed-21"><a class="header" href="#fixed-21">Fixed</a></h3>
+<h3 id="fixed-22"><a class="header" href="#fixed-22">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed maximum cell width when autofitting columns. The maximum width is now
@@ -971,7 +1038,7 @@ constrained to the Excel limit of 255 characters/1790 pixels.</p>
 </li>
 </ul>
 <h2 id="0792---2024-11-09"><a class="header" href="#0792---2024-11-09">[0.79.2] - 2024-11-09</a></h2>
-<h3 id="added-32"><a class="header" href="#added-32">Added</a></h3>
+<h3 id="added-33"><a class="header" href="#added-33">Added</a></h3>
 <ul>
 <li>Added support for adding multiple objects (charts, images, shapes and buttons)
 of the same type in the same cell, but with unique offset values. This allows
@@ -980,7 +1047,7 @@ different offset values when using functions like
 <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.insert_chart_with_offset"><code>Worksheet::insert_chart_with_offset()</code></a>.</li>
 </ul>
 <h2 id="0791---2024-10-31"><a class="header" href="#0791---2024-10-31">[0.79.1] - 2024-10-31</a></h2>
-<h3 id="fixed-22"><a class="header" href="#fixed-22">Fixed</a></h3>
+<h3 id="fixed-23"><a class="header" href="#fixed-23">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where the precedence order of conditional formats wasn't being
@@ -991,7 +1058,7 @@ formats and shouldn't affect most users.</p>
 </li>
 </ul>
 <h2 id="0790---2024-10-04"><a class="header" href="#0790---2024-10-04">[0.79.0] - 2024-10-04</a></h2>
-<h3 id="added-33"><a class="header" href="#added-33">Added</a></h3>
+<h3 id="added-34"><a class="header" href="#added-34">Added</a></h3>
 <ul>
 <li>
 <p>Added support for files larger than 4GB.</p>
@@ -1004,7 +1071,7 @@ this would apply to worksheets with approximately 150 million cells, or more.</p
 </li>
 </ul>
 <h2 id="0780---2024-10-01"><a class="header" href="#0780---2024-10-01">[0.78.0] - 2024-10-01</a></h2>
-<h3 id="added-34"><a class="header" href="#added-34">Added</a></h3>
+<h3 id="added-35"><a class="header" href="#added-35">Added</a></h3>
 <ul>
 <li>
 <p>Added support for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/performance/index.html#constant-memory-mode">constant memory</a> mode to reduce memory usage when writing
@@ -1020,7 +1087,7 @@ and effectively constant, regardless of the amount of data written.</p>
 </li>
 </ul>
 <h2 id="0770---2024-09-18"><a class="header" href="#0770---2024-09-18">[0.77.0] - 2024-09-18</a></h2>
-<h3 id="added-35"><a class="header" href="#added-35">Added</a></h3>
+<h3 id="added-36"><a class="header" href="#added-36">Added</a></h3>
 <ul>
 <li>
 <p>Added support for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/index.html#chartsheets">Chartsheets</a>.</p>
@@ -1036,7 +1103,7 @@ print properties.</p>
 </li>
 </ul>
 <h2 id="0760---2024-09-11"><a class="header" href="#0760---2024-09-11">[0.76.0] - 2024-09-11</a></h2>
-<h3 id="added-36"><a class="header" href="#added-36">Added</a></h3>
+<h3 id="added-37"><a class="header" href="#added-37">Added</a></h3>
 <ul>
 <li>
 <p>Added support for adding Textbox shapes to worksheets. See the documentation
@@ -1063,7 +1130,7 @@ handled automatically as a result of the <code>regex</code> change.</p>
 </li>
 </ul>
 <h2 id="0740---2024-08-24"><a class="header" href="#0740---2024-08-24">[0.74.0] - 2024-08-24</a></h2>
-<h3 id="added-37"><a class="header" href="#added-37">Added</a></h3>
+<h3 id="added-38"><a class="header" href="#added-38">Added</a></h3>
 <ul>
 <li>
 <p>Add methods to format cells separately from the data writing functions.</p>
@@ -1088,7 +1155,7 @@ their own type).</p>
 </li>
 </ul>
 <h2 id="0730---2024-08-02"><a class="header" href="#0730---2024-08-02">[0.73.0] - 2024-08-02</a></h2>
-<h3 id="added-38"><a class="header" href="#added-38">Added</a></h3>
+<h3 id="added-39"><a class="header" href="#added-39">Added</a></h3>
 <ul>
 <li>
 <p>Added support for setting the default worksheet row height and also hiding all
@@ -1098,7 +1165,7 @@ unused rows.</p>
 </li>
 </ul>
 <h2 id="0720---2024-07-26"><a class="header" href="#0720---2024-07-26">[0.72.0] - 2024-07-26</a></h2>
-<h3 id="added-39"><a class="header" href="#added-39">Added</a></h3>
+<h3 id="added-40"><a class="header" href="#added-40">Added</a></h3>
 <ul>
 <li>
 <p>Added support for cell Notes (previously called Comments). See the
@@ -1113,7 +1180,7 @@ and Note is used for the older non threaded version.</p>
 </li>
 </ul>
 <h2 id="0710---2024-07-20"><a class="header" href="#0710---2024-07-20">[0.71.0] - 2024-07-20</a></h2>
-<h3 id="added-40"><a class="header" href="#added-40">Added</a></h3>
+<h3 id="added-41"><a class="header" href="#added-41">Added</a></h3>
 <ul>
 <li>
 <p>Added support for adding VBA Macros to <code>rust_xlsxwriter</code> using files
@@ -1134,7 +1201,7 @@ added to <code>rust_xlsxwriter</code> files.</p>
 </li>
 </ul>
 <h2 id="0700---2024-07-14"><a class="header" href="#0700---2024-07-14">[0.70.0] - 2024-07-14</a></h2>
-<h3 id="added-41"><a class="header" href="#added-41">Added</a></h3>
+<h3 id="added-42"><a class="header" href="#added-42">Added</a></h3>
 <ul>
 <li>
 <p>Added support for adding Excel data validations to worksheet cells.</p>
@@ -1146,12 +1213,12 @@ messages. It also allows you to restrict input to values in a dropdown list.</p>
 </li>
 </ul>
 <h2 id="0690---2024-07-01"><a class="header" href="#0690---2024-07-01">[0.69.0] - 2024-07-01</a></h2>
-<h3 id="added-42"><a class="header" href="#added-42">Added</a></h3>
+<h3 id="added-43"><a class="header" href="#added-43">Added</a></h3>
 <ul>
 <li>Added support for adjusting the layout position of chart elements: plot
 area, legend, title, and axis labels. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartLayout.html"><code>ChartLayout</code></a>.</li>
 </ul>
-<h3 id="fixed-23"><a class="header" href="#fixed-23">Fixed</a></h3>
+<h3 id="fixed-24"><a class="header" href="#fixed-24">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed issue where a worksheet name required quoting when used with
@@ -1160,7 +1227,7 @@ weren't comprehensive enough. <a href="https://github.com/jmcnamara/rust_xlsxwri
 </li>
 </ul>
 <h2 id="0680---2024-06-18"><a class="header" href="#0680---2024-06-18">[0.68.0] - 2024-06-18</a></h2>
-<h3 id="added-43"><a class="header" href="#added-43">Added</a></h3>
+<h3 id="added-44"><a class="header" href="#added-44">Added</a></h3>
 <ul>
 <li>
 <p>Added support for urls in images. <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/91">Feature Request #91</a>.</p>
@@ -1171,7 +1238,7 @@ weren't comprehensive enough. <a href="https://github.com/jmcnamara/rust_xlsxwri
 <li>Changed the method signatures of the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Image.html"><code>Image</code></a> helper methods from <code>&amp;mut self</code> to <code>mut self</code> to allow method chaining. This is an API/ABI break.</li>
 </ul>
 <h2 id="0670---2024-06-17"><a class="header" href="#0670---2024-06-17">[0.67.0] - 2024-06-17</a></h2>
-<h3 id="added-44"><a class="header" href="#added-44">Added</a></h3>
+<h3 id="added-45"><a class="header" href="#added-45">Added</a></h3>
 <ul>
 <li>
 <p>Updated the default <code>zip.rs</code> requirement to v2+ to pick up a fix for
@@ -1207,7 +1274,7 @@ versions of Office.</p>
 </li>
 </ul>
 <h2 id="0660---2024-06-12"><a class="header" href="#0660---2024-06-12">[0.66.0] - 2024-06-12</a></h2>
-<h3 id="added-45"><a class="header" href="#added-45">Added</a></h3>
+<h3 id="added-46"><a class="header" href="#added-46">Added</a></h3>
 <ul>
 <li>Added example of using a secondary X axis. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/index.html#secondary-axes">Chart Secondary Axes</a>.</li>
 </ul>
@@ -1216,7 +1283,7 @@ versions of Office.</p>
 <li>Changed <code>ChartSeries::set_y2_axis()</code> to <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartSeries.html#method.set_secondary_axis"><code>ChartSeries::set_secondary_axis()</code></a> for API consistency.</li>
 </ul>
 <h2 id="0650---2024-06-11"><a class="header" href="#0650---2024-06-11">[0.65.0] - 2024-06-11</a></h2>
-<h3 id="added-46"><a class="header" href="#added-46">Added</a></h3>
+<h3 id="added-47"><a class="header" href="#added-47">Added</a></h3>
 <ul>
 <li>
 <p>Added support for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/index.html#secondary-axes">Chart Secondary Axes</a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/index.html#combined-charts">Combined Charts</a>.</p>
@@ -1224,12 +1291,12 @@ versions of Office.</p>
 </li>
 </ul>
 <h2 id="0642---2024-04-13"><a class="header" href="#0642---2024-04-13">[0.64.2] - 2024-04-13</a></h2>
-<h3 id="fixed-24"><a class="header" href="#fixed-24">Fixed</a></h3>
+<h3 id="fixed-25"><a class="header" href="#fixed-25">Fixed</a></h3>
 <ul>
 <li>Fixed internal links in table of contents.</li>
 </ul>
 <h2 id="0641---2024-03-26"><a class="header" href="#0641---2024-03-26">[0.64.1] - 2024-03-26</a></h2>
-<h3 id="added-47"><a class="header" href="#added-47">Added</a></h3>
+<h3 id="added-48"><a class="header" href="#added-48">Added</a></h3>
 <ul>
 <li>Added the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_screen_gridlines"><code>worksheet::set_screen_gridlines()</code></a> method to turn on/offscreen gridlines.</li>
 </ul>
@@ -1237,7 +1304,7 @@ versions of Office.</p>
 <li>Added updated docs on <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/index.html">Working with Workbooks</a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/index.html">Working with Worksheets</a>.</li>
 </ul>
 <h2 id="0640---2024-03-18"><a class="header" href="#0640---2024-03-18">[0.64.0] - 2024-03-18</a></h2>
-<h3 id="added-48"><a class="header" href="#added-48">Added</a></h3>
+<h3 id="added-49"><a class="header" href="#added-49">Added</a></h3>
 <ul>
 <li>
 <p>Add support for worksheet sparklines. Sparklines are a feature of Excel 2010+
@@ -1248,7 +1315,7 @@ showing data trends in a compact visual format.</p>
 </li>
 </ul>
 <h2 id="0630---2024-02-25"><a class="header" href="#0630---2024-02-25">[0.63.0] - 2024-02-25</a></h2>
-<h3 id="added-49"><a class="header" href="#added-49">Added</a></h3>
+<h3 id="added-50"><a class="header" href="#added-50">Added</a></h3>
 <ul>
 <li>
 <p>Added support for embedding images into worksheets with
@@ -1282,7 +1349,7 @@ types and have them include a default format. See <a href="https://github.com/jm
 </li>
 </ul>
 <h2 id="0620---2024-01-24"><a class="header" href="#0620---2024-01-24">[0.62.0] - 2024-01-24</a></h2>
-<h3 id="added-50"><a class="header" href="#added-50">Added</a></h3>
+<h3 id="added-51"><a class="header" href="#added-51">Added</a></h3>
 <ul>
 <li>
 <p>Added support for adding a worksheet <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Table.html"><code>Table</code></a> as a serialization format. See <code>SerializeFieldOptions::set_table()</code>.</p>
@@ -1304,7 +1371,7 @@ methods to be chained. This makes worksheet Table usage easier during
 serialization. Note that this is a backward incompatible change.</li>
 </ul>
 <h2 id="0610---2024-01-13"><a class="header" href="#0610---2024-01-13">[0.61.0] - 2024-01-13</a></h2>
-<h3 id="added-51"><a class="header" href="#added-51">Added</a></h3>
+<h3 id="added-52"><a class="header" href="#added-52">Added</a></h3>
 <ul>
 <li>
 <p>Added support for a <code>XlsxSerialize</code> derive and struct attributes to control
@@ -1320,7 +1387,7 @@ Working with Serde.</p>
 </li>
 </ul>
 <h2 id="0600---2024-01-02"><a class="header" href="#0600---2024-01-02">[0.60.0] - 2024-01-02</a></h2>
-<h3 id="added-52"><a class="header" href="#added-52">Added</a></h3>
+<h3 id="added-53"><a class="header" href="#added-53">Added</a></h3>
 <ul>
 <li>
 <p>Added support for setting Serde headers using deserialization of a target
@@ -1339,19 +1406,19 @@ and <code>E</code> are supported types.</p>
 </li>
 </ul>
 <h2 id="0590---2023-12-15"><a class="header" href="#0590---2023-12-15">[0.59.0] - 2023-12-15</a></h2>
-<h3 id="added-53"><a class="header" href="#added-53">Added</a></h3>
+<h3 id="added-54"><a class="header" href="#added-54">Added</a></h3>
 <ul>
 <li>Added <code>serialize_option_datetime_to_excel()</code> to help serialization of
 <code>Option</code> Chrono types. <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/62">Feature Request #62</a>.</li>
 </ul>
 <h2 id="0580---2023-12-11"><a class="header" href="#0580---2023-12-11">[0.58.0] - 2023-12-11</a></h2>
-<h3 id="added-54"><a class="header" href="#added-54">Added</a></h3>
+<h3 id="added-55"><a class="header" href="#added-55">Added</a></h3>
 <ul>
 <li>Added serialization support for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.ExcelDateTime.html"><code>ExcelDateTime</code></a> and <a href="https://docs.rs/chrono/latest/chrono"><code>Chrono</code></a> date/time
 types. See Working with Serde - Serializing dates and times.</li>
 </ul>
 <h2 id="0570---2023-12-09"><a class="header" href="#0570---2023-12-09">[0.57.0] - 2023-12-09</a></h2>
-<h3 id="added-55"><a class="header" href="#added-55">Added</a></h3>
+<h3 id="added-56"><a class="header" href="#added-56">Added</a></h3>
 <ul>
 <li>
 <p>Added support for Serde serialization. This requires the <code>serde</code> feature flag
@@ -1364,7 +1431,7 @@ This implies a loss of precision outside Excel's integer range of +/-
 </li>
 </ul>
 <h2 id="0560---2023-11-27"><a class="header" href="#0560---2023-11-27">[0.56.0] - 2023-11-27</a></h2>
-<h3 id="added-56"><a class="header" href="#added-56">Added</a></h3>
+<h3 id="added-57"><a class="header" href="#added-57">Added</a></h3>
 <ul>
 <li>
 <p>Changed some of the Conditional Format interfaces introduced in the previous
@@ -1377,12 +1444,12 @@ earlier this week but it provides a cleaner interface.</p>
 </li>
 </ul>
 <h2 id="0550---2023-11-21"><a class="header" href="#0550---2023-11-21">[0.55.0] - 2023-11-21</a></h2>
-<h3 id="added-57"><a class="header" href="#added-57">Added</a></h3>
+<h3 id="added-58"><a class="header" href="#added-58">Added</a></h3>
 <ul>
 <li>Added support for conditional formatting. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/conditional_format/index.html">Working with Conditional Formats</a>.</li>
 </ul>
 <h2 id="0540---2023-11-04"><a class="header" href="#0540---2023-11-04">[0.54.0] - 2023-11-04</a></h2>
-<h3 id="added-58"><a class="header" href="#added-58">Added</a></h3>
+<h3 id="added-59"><a class="header" href="#added-59">Added</a></h3>
 <ul>
 <li>
 <p>Added option to add a chart data table to charts via the
@@ -1404,7 +1471,7 @@ Millions via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter
 </li>
 </ul>
 <h2 id="0530---2023-10-30"><a class="header" href="#0530---2023-10-30">[0.53.0] - 2023-10-30</a></h2>
-<h3 id="added-59"><a class="header" href="#added-59">Added</a></h3>
+<h3 id="added-60"><a class="header" href="#added-60">Added</a></h3>
 <ul>
 <li>
 <p>Added support for Excel Stock charts. See the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/cookbook/index.html#chart-stock-excel-stock-chart-example">Stock Chart</a> cookbook example.</p>
@@ -1429,12 +1496,12 @@ and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct
 </li>
 </ul>
 <h2 id="0520---2023-10-20"><a class="header" href="#0520---2023-10-20">[0.52.0] - 2023-10-20</a></h2>
-<h3 id="added-60"><a class="header" href="#added-60">Added</a></h3>
+<h3 id="added-61"><a class="header" href="#added-61">Added</a></h3>
 <ul>
 <li>Added support for chart series error bars via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartErrorBars.html"><code>ChartErrorBars</code></a> struct
 and methods.</li>
 </ul>
-<h3 id="fixed-25"><a class="header" href="#fixed-25">Fixed</a></h3>
+<h3 id="fixed-26"><a class="header" href="#fixed-26">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed XML error in non-Pie charts.</p>
@@ -1442,7 +1509,7 @@ and methods.</li>
 </li>
 </ul>
 <h2 id="0510---2023-10-15"><a class="header" href="#0510---2023-10-15">[0.51.0] - 2023-10-15</a></h2>
-<h3 id="added-61"><a class="header" href="#added-61">Added</a></h3>
+<h3 id="added-62"><a class="header" href="#added-62">Added</a></h3>
 <ul>
 <li>
 <p>Added support for chart gradient fill formatting via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartGradientFill.html"><code>ChartGradientFill</code></a> struct and methods.</p>
@@ -1453,7 +1520,7 @@ and methods.</li>
 </li>
 </ul>
 <h2 id="0500---2023-10-12"><a class="header" href="#0500---2023-10-12">[0.50.0] - 2023-10-12</a></h2>
-<h3 id="added-62"><a class="header" href="#added-62">Added</a></h3>
+<h3 id="added-63"><a class="header" href="#added-63">Added</a></h3>
 <ul>
 <li>
 <p>Added support for chart trendlines (Linear, Polynomial, Moving Average, etc.)
@@ -1469,12 +1536,12 @@ interface.</p>
 <p>Added support for leader lines to non-Pie charts.</p>
 </li>
 </ul>
-<h3 id="fixed-26"><a class="header" href="#fixed-26">Fixed</a></h3>
+<h3 id="fixed-27"><a class="header" href="#fixed-27">Fixed</a></h3>
 <ul>
 <li>Fixed handling of <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Formula.html#formulas-added-in-excel-2010-and-later">future functions</a> in table formulas.</li>
 </ul>
 <h2 id="0490---2023-09-19"><a class="header" href="#0490---2023-09-19">[0.49.0] - 2023-09-19</a></h2>
-<h3 id="added-63"><a class="header" href="#added-63">Added</a></h3>
+<h3 id="added-64"><a class="header" href="#added-64">Added</a></h3>
 <ul>
 <li>
 <p>Added chart options to control how non-data cells are displayed.</p>
@@ -1489,12 +1556,12 @@ interface.</p>
 </li>
 </ul>
 <h2 id="0480---2023-09-08"><a class="header" href="#0480---2023-09-08">[0.48.0] - 2023-09-08</a></h2>
-<h3 id="added-64"><a class="header" href="#added-64">Added</a></h3>
+<h3 id="added-65"><a class="header" href="#added-65">Added</a></h3>
 <ul>
 <li>Added support for custom total formulas to <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/enum.TableFunction.html"><code>TableFunction</code></a>.</li>
 </ul>
 <h2 id="0470---2023-09-02"><a class="header" href="#0470---2023-09-02">[0.47.0] - 2023-09-02</a></h2>
-<h3 id="added-65"><a class="header" href="#added-65">Added</a></h3>
+<h3 id="added-66"><a class="header" href="#added-66">Added</a></h3>
 <ul>
 <li>
 <p>Added <code>wasm</code> feature flag to help compilation on Wasm/Javascript targets. Also
@@ -1508,7 +1575,7 @@ interfaces that implement the <code>&lt;W: Write&gt;</code> trait.</p>
 </li>
 </ul>
 <h2 id="0460---2023-08-20"><a class="header" href="#0460---2023-08-20">[0.46.0] - 2023-08-20</a></h2>
-<h3 id="added-66"><a class="header" href="#added-66">Added</a></h3>
+<h3 id="added-67"><a class="header" href="#added-67">Added</a></h3>
 <ul>
 <li>
 <p>Added <code>polars</code> feature flag to help interoperability with Polars. Currently
@@ -1518,7 +1585,7 @@ the <a href="https://crates.io/crates/polars_excel_writer"><code>polars_excel_wr
 </li>
 </ul>
 <h2 id="0450---2023-08-12"><a class="header" href="#0450---2023-08-12">[0.45.0] - 2023-08-12</a></h2>
-<h3 id="fixed-27"><a class="header" href="#fixed-27">Fixed</a></h3>
+<h3 id="fixed-28"><a class="header" href="#fixed-28">Fixed</a></h3>
 <ul>
 <li>
 <p>Fixed "multiply with overflow" issue when image locations in the worksheet
@@ -1527,13 +1594,13 @@ were greater than the maximum <code>u32</code> value.</p>
 </li>
 </ul>
 <h2 id="0440---2023-08-02"><a class="header" href="#0440---2023-08-02">[0.44.0] - 2023-08-02</a></h2>
-<h3 id="added-67"><a class="header" href="#added-67">Added</a></h3>
+<h3 id="added-68"><a class="header" href="#added-68">Added</a></h3>
 <ul>
 <li>Added threading into the backend worksheet writing for increased performance
 with large multi-worksheet files.</li>
 </ul>
 <h2 id="0430---2023-07-27"><a class="header" href="#0430---2023-07-27">[0.43.0] - 2023-07-27</a></h2>
-<h3 id="added-68"><a class="header" href="#added-68">Added</a></h3>
+<h3 id="added-69"><a class="header" href="#added-69">Added</a></h3>
 <ul>
 <li>Added support for worksheet <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Table.html"><code>Table</code></a> header and cell formatting via the
 <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.TableColumn.html#method.set_format"><code>TableColumn::set_format()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.TableColumn.html#method.set_header_format"><code>TableColumn::set_header_format()</code></a> methods.</li>
@@ -1556,7 +1623,7 @@ from taking the row or column format.</p>
 <p>See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/47">GitHub Issue #47</a>.</p>
 </li>
 </ul>
-<h3 id="added-69"><a class="header" href="#added-69">Added</a></h3>
+<h3 id="added-70"><a class="header" href="#added-70">Added</a></h3>
 <ul>
 <li>
 <p>Added a <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/tutorial/index.html">Tutorial</a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/cookbook/index.html">Cookbook</a> section to the <code>doc.rs</code> documentation.</p>
@@ -1610,7 +1677,7 @@ moved to "undocumented" since the same functionality is available via
 </li>
 </ul>
 <h2 id="0390---2023-05-23"><a class="header" href="#0390---2023-05-23">[0.39.0] - 2023-05-23</a></h2>
-<h3 id="added-70"><a class="header" href="#added-70">Added</a></h3>
+<h3 id="added-71"><a class="header" href="#added-71">Added</a></h3>
 <ul>
 <li>
 <p>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_row"><code>Worksheet::write_row()</code></a>, <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_column"><code>Worksheet::write_column()</code></a>,
@@ -1631,7 +1698,7 @@ methods to write arrays/iterators of data.</p>
 </li>
 </ul>
 <h2 id="0380---2023-05-05"><a class="header" href="#0380---2023-05-05">[0.38.0] - 2023-05-05</a></h2>
-<h3 id="added-71"><a class="header" href="#added-71">Added</a></h3>
+<h3 id="added-72"><a class="header" href="#added-72">Added</a></h3>
 <ul>
 <li>
 <p>Added several Chart axis and series methods:</p>
@@ -1659,7 +1726,7 @@ methods to write arrays/iterators of data.</p>
 </li>
 </ul>
 <h2 id="0370---2023-04-30"><a class="header" href="#0370---2023-04-30">[0.37.0] - 2023-04-30</a></h2>
-<h3 id="added-72"><a class="header" href="#added-72">Added</a></h3>
+<h3 id="added-73"><a class="header" href="#added-73">Added</a></h3>
 <ul>
 <li>
 <p>Added font formatting support to chart titles, legends, axes and data labels
@@ -1675,24 +1742,24 @@ via <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct
 <h2 id="0361---2023-04-18"><a class="header" href="#0361---2023-04-18">[0.36.1] - 2023-04-18</a></h2>
 <p>Fix cargo/release issue with 0.36.0 release.</p>
 <h2 id="0360---2023-04-18"><a class="header" href="#0360---2023-04-18">[0.36.0] - 2023-04-18</a></h2>
-<h3 id="added-73"><a class="header" href="#added-73">Added</a></h3>
+<h3 id="added-74"><a class="header" href="#added-74">Added</a></h3>
 <ul>
 <li>Added performance improvement for applications that use a lot of <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Format.html"><code>Format</code></a>
 objects. <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/30">GitHub Issue #30</a>.</li>
 </ul>
-<h3 id="fixed-28"><a class="header" href="#fixed-28">Fixed</a></h3>
+<h3 id="fixed-29"><a class="header" href="#fixed-29">Fixed</a></h3>
 <ul>
 <li>Fixed issue introduced in v0.34.0 where <code>Rc&lt;&gt;</code> value was blocking <code>Send</code> in
 multithreaded applications. <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/29">GitHub Issue #29</a>.</li>
 </ul>
 <h2 id="0350---2023-04-16"><a class="header" href="#0350---2023-04-16">[0.35.0] - 2023-04-16</a></h2>
-<h3 id="added-74"><a class="header" href="#added-74">Added</a></h3>
+<h3 id="added-75"><a class="header" href="#added-75">Added</a></h3>
 <ul>
 <li>Added support for Chart Series data labels including custom data labels. See
 <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartDataLabel.html"><code>ChartDataLabel</code></a>, <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartSeries.html#method.set_data_label"><code>Chart::series.set_data_label()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartSeries.html#method.set_custom_data_labels"><code>Chart::series.set_custom_data_labels()</code></a>.</li>
 </ul>
 <h2 id="0340---2023-04-12"><a class="header" href="#0340---2023-04-12">[0.34.0] - 2023-04-12</a></h2>
-<h3 id="added-75"><a class="header" href="#added-75">Added</a></h3>
+<h3 id="added-76"><a class="header" href="#added-76">Added</a></h3>
 <p>Performance improvement release.</p>
 <ul>
 <li>
@@ -1709,7 +1776,7 @@ files.</p>
 </li>
 </ul>
 <h2 id="0330---2023-04-10"><a class="header" href="#0330---2023-04-10">[0.33.0] - 2023-04-10</a></h2>
-<h3 id="added-76"><a class="header" href="#added-76">Added</a></h3>
+<h3 id="added-77"><a class="header" href="#added-77">Added</a></h3>
 <ul>
 <li>
 <p>Added support for formatting and setting chart points via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartPoint.html"><code>ChartPoint</code></a>
@@ -1732,19 +1799,19 @@ system level, is different from the Default color.</p>
 </li>
 </ul>
 <h2 id="0320---2023-04-03"><a class="header" href="#0320---2023-04-03">[0.32.0] - 2023-04-03</a></h2>
-<h3 id="added-77"><a class="header" href="#added-77">Added</a></h3>
+<h3 id="added-78"><a class="header" href="#added-78">Added</a></h3>
 <ul>
 <li>Added formatting for the chart title and axes via the the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartFormat.html"><code>ChartFormat</code></a>
 struct.</li>
 </ul>
 <h2 id="0310---2023-04-02"><a class="header" href="#0310---2023-04-02">[0.31.0] - 2023-04-02</a></h2>
-<h3 id="added-78"><a class="header" href="#added-78">Added</a></h3>
+<h3 id="added-79"><a class="header" href="#added-79">Added</a></h3>
 <ul>
 <li>Added formatting for the chart area, plot area, and legend via the the
 <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartFormat.html"><code>ChartFormat</code></a> struct.</li>
 </ul>
 <h2 id="0300---2023-03-31"><a class="header" href="#0300---2023-03-31">[0.30.0] - 2023-03-31</a></h2>
-<h3 id="added-79"><a class="header" href="#added-79">Added</a></h3>
+<h3 id="added-80"><a class="header" href="#added-80">Added</a></h3>
 <ul>
 <li>
 <p>Added chart formatting for Lines, Borders, Solid fills and Pattern fills via
@@ -1771,7 +1838,7 @@ of histogram style charts.</p>
 </li>
 </ul>
 <h2 id="0290---2023-03-16"><a class="header" href="#0290---2023-03-16">[0.29.0] - 2023-03-16</a></h2>
-<h3 id="added-80"><a class="header" href="#added-80">Added</a></h3>
+<h3 id="added-81"><a class="header" href="#added-81">Added</a></h3>
 <ul>
 <li>
 <p>Added support for resizing and object positioning to the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.Chart.html"><code>Chart</code></a> struct.</p>
@@ -1782,12 +1849,12 @@ of histogram style charts.</p>
 </li>
 </ul>
 <h2 id="0280---2023-03-14"><a class="header" href="#0280---2023-03-14">[0.28.0] - 2023-03-14</a></h2>
-<h3 id="added-81"><a class="header" href="#added-81">Added</a></h3>
+<h3 id="added-82"><a class="header" href="#added-82">Added</a></h3>
 <ul>
 <li>Added support for positioning or hiding Chart legends. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartLegend.html"><code>ChartLegend</code></a>.</li>
 </ul>
 <h2 id="0270---2023-03-13"><a class="header" href="#0270---2023-03-13">[0.27.0] - 2023-03-13</a></h2>
-<h3 id="added-82"><a class="header" href="#added-82">Added</a></h3>
+<h3 id="added-83"><a class="header" href="#added-83">Added</a></h3>
 <ul>
 <li>
 <p>Added support for Charts via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.Chart.html"><code>Chart</code></a> struct and the
@@ -1854,7 +1921,7 @@ specific methods with a single trait based generic method.</p>
 </li>
 </ul>
 <h2 id="0250---2023-01-30"><a class="header" href="#0250---2023-01-30">[0.25.0] - 2023-01-30</a></h2>
-<h3 id="added-83"><a class="header" href="#added-83">Added</a></h3>
+<h3 id="added-84"><a class="header" href="#added-84">Added</a></h3>
 <ul>
 <li>
 <p>Added ability to filter columns in <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.autofilter"><code>Worksheet::autofilter()</code></a> ranges via
@@ -1866,7 +1933,7 @@ language ports of "xlsxwriter".</p>
 </li>
 </ul>
 <h2 id="0240---2023-01-18"><a class="header" href="#0240---2023-01-18">[0.24.0] - 2023-01-18</a></h2>
-<h3 id="added-84"><a class="header" href="#added-84">Added</a></h3>
+<h3 id="added-85"><a class="header" href="#added-85">Added</a></h3>
 <ul>
 <li>Added support for hiding rows and columns (to hide intermediate calculations)
 via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_column_hidden"><code>Worksheet::set_column_hidden()</code></a> and<a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_row_hidden"><code>Worksheet::set_row_hidden()</code></a>
@@ -1875,7 +1942,7 @@ methods. This is also a required precursor to adding autofilter conditions.</li>
 an image, moves when the cells underneath it are moved, resized or deleted.</li>
 </ul>
 <h2 id="0230---2023-01-16"><a class="header" href="#0230---2023-01-16">[0.23.0] - 2023-01-16</a></h2>
-<h3 id="added-85"><a class="header" href="#added-85">Added</a></h3>
+<h3 id="added-86"><a class="header" href="#added-86">Added</a></h3>
 <p>Added more page setup methods.</p>
 <ul>
 <li>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_selection"><code>Worksheet::set_selection()</code></a> method to select a cell or range of cells in a worksheet.</li>
@@ -1883,7 +1950,7 @@ an image, moves when the cells underneath it are moved, resized or deleted.</li>
 <li>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.set_page_breaks"><code>Worksheet::set_page_breaks()</code></a> method to add page breaks to a worksheet.</li>
 </ul>
 <h2 id="0220---2023-01-13"><a class="header" href="#0220---2023-01-13">[0.22.0] - 2023-01-13</a></h2>
-<h3 id="added-86"><a class="header" href="#added-86">Added</a></h3>
+<h3 id="added-87"><a class="header" href="#added-87">Added</a></h3>
 <ul>
 <li>
 <p>Added support for worksheet protection via the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.protect"><code>Worksheet::protect()</code></a>,
@@ -1896,7 +1963,7 @@ an image, moves when the cells underneath it are moved, resized or deleted.</li>
 </li>
 </ul>
 <h2 id="0210---2023-01-09"><a class="header" href="#0210---2023-01-09">[0.21.0] - 2023-01-09</a></h2>
-<h3 id="added-87"><a class="header" href="#added-87">Added</a></h3>
+<h3 id="added-88"><a class="header" href="#added-88">Added</a></h3>
 <ul>
 <li>Added support for setting document metadata properties such as Author and
 Creation Date. For more details see <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.DocProperties.html"><code>DocProperties</code></a> and
@@ -1908,7 +1975,7 @@ Creation Date. For more details see <a href="https://docs.rs/rust_xlsxwriter/lat
 <code>worksheet.write_date()</code> and <code>worksheet.write_time()</code> for consistency.</li>
 </ul>
 <h2 id="0200---2023-01-06"><a class="header" href="#0200---2023-01-06">[0.20.0] - 2023-01-06</a></h2>
-<h3 id="added-88"><a class="header" href="#added-88">Added</a></h3>
+<h3 id="added-89"><a class="header" href="#added-89">Added</a></h3>
 <ul>
 <li>Improved fitting algorithm for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.autofit"><code>Worksheet::autofit()</code></a>. See also the
 <a href="https://rustxlsxwriter.github.io/examples/autofit.html">app_autofit</a> sample application.</li>
@@ -1919,7 +1986,7 @@ Creation Date. For more details see <a href="https://docs.rs/rust_xlsxwriter/lat
 for consistency with the other language versions of this library.</li>
 </ul>
 <h2 id="0190---2022-12-27"><a class="header" href="#0190---2022-12-27">[0.19.0] - 2022-12-27</a></h2>
-<h3 id="added-89"><a class="header" href="#added-89">Added</a></h3>
+<h3 id="added-90"><a class="header" href="#added-90">Added</a></h3>
 <ul>
 <li>
 <p>Added support for created defined variable names at a workbook and worksheet
@@ -1933,7 +2000,7 @@ an upcoming version. See also <a href="https://rustxlsxwriter.github.io/examples
 </li>
 </ul>
 <h2 id="0180---2022-12-19"><a class="header" href="#0180---2022-12-19">[0.18.0] - 2022-12-19</a></h2>
-<h3 id="added-90"><a class="header" href="#added-90">Added</a></h3>
+<h3 id="added-91"><a class="header" href="#added-91">Added</a></h3>
 <ul>
 <li>
 <p>Added support for "rich" strings with multiple font formats via
@@ -1943,13 +2010,13 @@ For example, strings like "This is <strong>bold</strong> and this is <em>italic<
 </li>
 </ul>
 <h2 id="0171---2022-12-18"><a class="header" href="#0171---2022-12-18">[0.17.1] - 2022-12-18</a></h2>
-<h3 id="fixed-29"><a class="header" href="#fixed-29">Fixed</a></h3>
+<h3 id="fixed-30"><a class="header" href="#fixed-30">Fixed</a></h3>
 <ul>
 <li>Fixes issue where header image files became corrupt during incremental saves.
 Also fixes similar issues in some formatting code.</li>
 </ul>
 <h2 id="0170---2022-12-17"><a class="header" href="#0170---2022-12-17">[0.17.0] - 2022-12-17</a></h2>
-<h3 id="added-91"><a class="header" href="#added-91">Added</a></h3>
+<h3 id="added-92"><a class="header" href="#added-92">Added</a></h3>
 <ul>
 <li>
 <p>Added support for images in headers/footers via the
@@ -1958,13 +2025,13 @@ Also fixes similar issues in some formatting code.</li>
 </li>
 </ul>
 <h2 id="0160---2022-12-09"><a class="header" href="#0160---2022-12-09">[0.16.0] - 2022-12-09</a></h2>
-<h3 id="added-92"><a class="header" href="#added-92">Added</a></h3>
+<h3 id="added-93"><a class="header" href="#added-93">Added</a></h3>
 <ul>
 <li>Replicate the optimization used by Excel where it only stores one copy of a
 repeated/duplicate image in a workbook.</li>
 </ul>
 <h2 id="0150---2022-12-08"><a class="header" href="#0150---2022-12-08">[0.15.0] - 2022-12-08</a></h2>
-<h3 id="added-93"><a class="header" href="#added-93">Added</a></h3>
+<h3 id="added-94"><a class="header" href="#added-94">Added</a></h3>
 <ul>
 <li>
 <p>Added support for images in buffers via <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Image.html#method.new_from_buffer"><code>Image::new_from_buffer()</code></a>.</p>
@@ -1974,7 +2041,7 @@ repeated/duplicate image in a workbook.</li>
 </li>
 </ul>
 <h2 id="0140---2022-12-05"><a class="header" href="#0140---2022-12-05">[0.14.0] - 2022-12-05</a></h2>
-<h3 id="added-94"><a class="header" href="#added-94">Added</a></h3>
+<h3 id="added-95"><a class="header" href="#added-95">Added</a></h3>
 <ul>
 <li>
 <p>Added support for inserting images into worksheets with
@@ -1992,7 +2059,7 @@ in images and images in headers/footers.</p>
 The <code>workbook.save_to_path()</code> method has been removed. See <a href="https://github.com/jmcnamara/rust_xlsxwriter/pull/15">PR #15</a>.</li>
 </ul>
 <h2 id="0130---2022-11-21"><a class="header" href="#0130---2022-11-21">[0.13.0] - 2022-11-21</a></h2>
-<h3 id="added-95"><a class="header" href="#added-95">Added</a></h3>
+<h3 id="added-96"><a class="header" href="#added-96">Added</a></h3>
 <ul>
 <li>
 <p>Added support for writing hyperlinks in worksheets via the following methods:</p>
@@ -2016,14 +2083,14 @@ The <code>workbook.save_to_path()</code> method has been removed. See <a href="h
 </li>
 </ul>
 <h2 id="0120---2022-11-06"><a class="header" href="#0120---2022-11-06">[0.12.0] - 2022-11-06</a></h2>
-<h3 id="added-96"><a class="header" href="#added-96">Added</a></h3>
+<h3 id="added-97"><a class="header" href="#added-97">Added</a></h3>
 <ul>
 <li>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.merge_range"><code>Worksheet::merge_range()</code></a> method.</li>
 <li>Added support for Theme colors to <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/enum.Color.html"><code>Color</code></a>. See also <a href="https://rustxlsxwriter.github.io/colors/intro.html">Working with
 Colors</a> in the user guide.</li>
 </ul>
 <h2 id="0110---2022-11-04"><a class="header" href="#0110---2022-11-04">[0.11.0] - 2022-11-04</a></h2>
-<h3 id="added-97"><a class="header" href="#added-97">Added</a></h3>
+<h3 id="added-98"><a class="header" href="#added-98">Added</a></h3>
 <ul>
 <li>
 <p>Added several worksheet methods for working with worksheet tabs:</p>
@@ -2038,7 +2105,7 @@ Colors</a> in the user guide.</li>
 </li>
 </ul>
 <h2 id="0100---2022-11-03"><a class="header" href="#0100---2022-11-03">[0.10.0] - 2022-11-03</a></h2>
-<h3 id="added-98"><a class="header" href="#added-98">Added</a></h3>
+<h3 id="added-99"><a class="header" href="#added-99">Added</a></h3>
 <ul>
 <li>
 <p>Added a simulated <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.autofit"><code>Worksheet::autofit()</code></a> method to automatically adjust
@@ -2059,7 +2126,7 @@ restructures the Workbook constructor/destructor sequence and introduces a
 of the file has move to a <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.save"><code>Workbook::save()</code></a> method which replaces
 <code>workbook.close()</code>.</li>
 </ul>
-<h3 id="added-99"><a class="header" href="#added-99">Added</a></h3>
+<h3 id="added-100"><a class="header" href="#added-100">Added</a></h3>
 <ul>
 <li>
 <p>Added new methods to get references to worksheet objects used by the workbook:</p>
@@ -2077,7 +2144,7 @@ with the borrow checker.</p>
 </li>
 </ul>
 <h2 id="080---2022-10-28"><a class="header" href="#080---2022-10-28">[0.8.0] - 2022-10-28</a></h2>
-<h3 id="added-100"><a class="header" href="#added-100">Added</a></h3>
+<h3 id="added-101"><a class="header" href="#added-101">Added</a></h3>
 <ul>
 <li>
 <p>Added support for creating files from paths via <code>workbook.new_from_path()</code>.</p>
@@ -2087,7 +2154,7 @@ with the borrow checker.</p>
 </li>
 </ul>
 <h2 id="070---2022-10-22"><a class="header" href="#070---2022-10-22">[0.7.0] - 2022-10-22</a></h2>
-<h3 id="added-101"><a class="header" href="#added-101">Added</a></h3>
+<h3 id="added-102"><a class="header" href="#added-102">Added</a></h3>
 <ul>
 <li>
 <p>Added an almost the complete set of Page Setup methods:</p>
@@ -2139,7 +2206,7 @@ with the borrow checker.</p>
 Issue #6</a>.</li>
 </ul>
 <h2 id="060---2022-10-18"><a class="header" href="#060---2022-10-18">[0.6.0] - 2022-10-18</a></h2>
-<h3 id="added-102"><a class="header" href="#added-102">Added</a></h3>
+<h3 id="added-103"><a class="header" href="#added-103">Added</a></h3>
 <ul>
 <li>
 <p>Added more page setup methods:</p>
@@ -2153,7 +2220,7 @@ Footers</a>.</p>
 </li>
 </ul>
 <h2 id="050---2022-10-16"><a class="header" href="#050---2022-10-16">[0.5.0] - 2022-10-16</a></h2>
-<h3 id="added-103"><a class="header" href="#added-103">Added</a></h3>
+<h3 id="added-104"><a class="header" href="#added-104">Added</a></h3>
 <ul>
 <li>
 <p>Added page setup methods:</p>
@@ -2168,7 +2235,7 @@ Footers</a>.</p>
 </li>
 </ul>
 <h2 id="040---2022-10-10"><a class="header" href="#040---2022-10-10">[0.4.0] - 2022-10-10</a></h2>
-<h3 id="added-104"><a class="header" href="#added-104">Added</a></h3>
+<h3 id="added-105"><a class="header" href="#added-105">Added</a></h3>
 <ul>
 <li>Added support for array formulas and dynamic array formulas via
 <code>Worksheet::write_array()</code> and
@@ -2176,28 +2243,28 @@ Footers</a>.</p>
 </ul>
 <p>See also the <code>rust_xlsxwriter</code> user documentation on <a href="https://rustxlsxwriter.github.io/formulas/dynamic_arrays.html">Dynamic Array support</a>.</p>
 <h2 id="031---2022-10-01"><a class="header" href="#031---2022-10-01">[0.3.1] - 2022-10-01</a></h2>
-<h3 id="fixed-30"><a class="header" href="#fixed-30">Fixed</a></h3>
+<h3 id="fixed-31"><a class="header" href="#fixed-31">Fixed</a></h3>
 <ul>
 <li>Fixed minor crate issue.</li>
 </ul>
 <h2 id="030---2022-10-01"><a class="header" href="#030---2022-10-01">[0.3.0] - 2022-10-01</a></h2>
-<h3 id="added-105"><a class="header" href="#added-105">Added</a></h3>
+<h3 id="added-106"><a class="header" href="#added-106">Added</a></h3>
 <ul>
 <li>Added <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_boolean_with_format"><code>Worksheet::write_boolean_with_format()</code></a> method to support writing Excel boolean
 values.</li>
 </ul>
 <h2 id="021---2022-09-22"><a class="header" href="#021---2022-09-22">[0.2.1] - 2022-09-22</a></h2>
-<h3 id="fixed-31"><a class="header" href="#fixed-31">Fixed</a></h3>
+<h3 id="fixed-32"><a class="header" href="#fixed-32">Fixed</a></h3>
 <ul>
 <li>Fixed some minor crate/publishing issues.</li>
 </ul>
 <h2 id="020---2022-09-24"><a class="header" href="#020---2022-09-24">[0.2.0] - 2022-09-24</a></h2>
-<h3 id="added-106"><a class="header" href="#added-106">Added</a></h3>
+<h3 id="added-107"><a class="header" href="#added-107">Added</a></h3>
 <ul>
 <li>First functional version. Supports the main data types and formatting.</li>
 </ul>
 <h2 id="010---2022-07-12"><a class="header" href="#010---2022-07-12">[0.1.0] - 2022-07-12</a></h2>
-<h3 id="added-107"><a class="header" href="#added-107">Added</a></h3>
+<h3 id="added-108"><a class="header" href="#added-108">Added</a></h3>
 <ul>
 <li>Initial, non-functional crate, to initiate namespace.</li>
 </ul>
