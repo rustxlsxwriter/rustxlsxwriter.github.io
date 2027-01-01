@@ -31270,9 +31270,9 @@ shows a better approach for newer versions of Excel.</p>
 </span><span class="boring">//! building a spreadsheet of products with a column of images for each product.
 </span><span class="boring">//!
 </span><span class="boring">//! See also the `app_embedded_image.rs` example that shows a better approach
-</span>//! for newer versions of Excel.
-
-use rust_xlsxwriter::{Format, FormatAlign, Image, Workbook, XlsxError};
+</span><span class="boring">//! for newer versions of Excel.
+</span><span class="boring">
+</span>use rust_xlsxwriter::{Format, FormatAlign, Image, Workbook, XlsxError};
 
 fn main() -&gt; Result&lt;(), XlsxError&gt; {
     // Create a new Excel file object.
@@ -33512,7 +33512,20 @@ workbook.close()
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div><h1 id="release-notes"><a class="header" href="#release-notes">Release Notes</a></h1>
 <p>This section show the feature additions, changes and bug fixes in rust_xlsxwriter.</p>
-<h2 id="01080---unreleased"><a class="header" href="#01080---unreleased">[0.108.0] - Unreleased</a></h2>
+<h2 id="01090---2027-01-01"><a class="header" href="#01090---2027-01-01">[0.109.0] - 2027-01-01</a></h2>
+<h3 id="changed"><a class="header" href="#changed">Changed</a></h3>
+<ul>
+<li>
+<p>Changed the crate to Rust edition 2024. This doesn't affect users of the
+crate, who can use any edition. It makes the doctests run about 5 times
+faster.</p>
+</li>
+<li>
+<p>Changed the minimum supported Rust version (MSRV) to 1.89.0 to match the
+<code>zip</code> dependency, which requires 1.89.0 from v9.8.0.</p>
+</li>
+</ul>
+<h2 id="01080---2026-12-31"><a class="header" href="#01080---2026-12-31">[0.108.0] - 2026-12-31</a></h2>
 <h3 id="added"><a class="header" href="#added">Added</a></h3>
 <ul>
 <li>
@@ -33537,7 +33550,7 @@ calculation for formulas with circular references.
 See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/206">Feature Request #206</a>.</p>
 </li>
 </ul>
-<h3 id="changed"><a class="header" href="#changed">Changed</a></h3>
+<h3 id="changed-1"><a class="header" href="#changed-1">Changed</a></h3>
 <ul>
 <li>Changed <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_number"><code>Worksheet::write_number()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write"><code>Worksheet::write()</code></a> to write NaN
 and Infinity values as the Excel errors <code>#NUM!</code> and <code>#DIV/0!</code> instead of the
@@ -33796,7 +33809,7 @@ table, and Excel will ask the user to save the file when it is closed, even if
 no changes were made. See the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.PivotTable.html"><code>PivotTable</code></a> "Limitations" docs for details.</p>
 </li>
 </ul>
-<h3 id="changed-1"><a class="header" href="#changed-1">Changed</a></h3>
+<h3 id="changed-2"><a class="header" href="#changed-2">Changed</a></h3>
 <ul>
 <li>
 <p><strong>Breaking change</strong>: The <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/enum.XlsxError.html"><code>XlsxError</code></a> enum is now marked as
@@ -33882,7 +33895,7 @@ emojis, which Excel counts as 2 characters.</p>
 </li>
 </ul>
 <h2 id="01010---2026-10-21"><a class="header" href="#01010---2026-10-21">[0.101.0] - 2026-10-21</a></h2>
-<h3 id="changed-2"><a class="header" href="#changed-2">Changed</a></h3>
+<h3 id="changed-3"><a class="header" href="#changed-3">Changed</a></h3>
 <ul>
 <li>
 <p><strong>Breaking change</strong>: Changed <code>XlsxError::TempFileError(String)</code> error that was
@@ -33899,7 +33912,7 @@ underlying cause, such as the <code>io::Error</code> in a <code>ZipError::Io</co
 accessed via the standard error source chain.</li>
 </ul>
 <h2 id="01000---2026-10-17"><a class="header" href="#01000---2026-10-17">[0.100.0] - 2026-10-17</a></h2>
-<h3 id="changed-3"><a class="header" href="#changed-3">Changed</a></h3>
+<h3 id="changed-4"><a class="header" href="#changed-4">Changed</a></h3>
 <ul>
 <li>
 <p><strong>Breaking change</strong>: The <code>Workbook::add_worksheet_with_constant_memory()</code> and
@@ -33983,7 +33996,7 @@ See <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/190">Issue #190
 </li>
 </ul>
 <h2 id="0990---2026-08-23"><a class="header" href="#0990---2026-08-23">[0.99.0] - 2026-08-23</a></h2>
-<h3 id="changed-4"><a class="header" href="#changed-4">Changed</a></h3>
+<h3 id="changed-5"><a class="header" href="#changed-5">Changed</a></h3>
 <ul>
 <li><strong>Breaking change</strong>: Renamed error <code>XlsxError::TableNameReused</code> to
 <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/enum.XlsxError.html#variant.NameReused"><code>XlsxError::NameReused</code></a> to clarify that Table names and Defined names must be
@@ -34725,7 +34738,7 @@ weren't comprehensive enough. <a href="https://github.com/jmcnamara/rust_xlsxwri
 <p>Added support for urls in images. <a href="https://github.com/jmcnamara/rust_xlsxwriter/issues/91">Feature Request #91</a>.</p>
 </li>
 </ul>
-<h3 id="changed-5"><a class="header" href="#changed-5">Changed</a></h3>
+<h3 id="changed-6"><a class="header" href="#changed-6">Changed</a></h3>
 <ul>
 <li>Changed the method signatures of the <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Image.html"><code>Image</code></a> helper methods from <code>&amp;mut self</code> to <code>mut self</code> to allow method chaining. This is an API/ABI break.</li>
 </ul>
@@ -34770,7 +34783,7 @@ versions of Office.</p>
 <ul>
 <li>Added example of using a secondary X axis. See <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/index.html#secondary-axes">Chart Secondary Axes</a>.</li>
 </ul>
-<h3 id="changed-6"><a class="header" href="#changed-6">Changed</a></h3>
+<h3 id="changed-7"><a class="header" href="#changed-7">Changed</a></h3>
 <ul>
 <li>Changed <code>ChartSeries::set_y2_axis()</code> to <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/chart/struct.ChartSeries.html#method.set_secondary_axis"><code>ChartSeries::set_secondary_axis()</code></a> for API consistency.</li>
 </ul>
@@ -34856,7 +34869,7 @@ from a serialized range.</p>
 <a href="https://crates.io/crates/polars_excel_writer"><code>polars_excel_writer</code></a>.</p>
 </li>
 </ul>
-<h3 id="changed-7"><a class="header" href="#changed-7">Changed</a></h3>
+<h3 id="changed-8"><a class="header" href="#changed-8">Changed</a></h3>
 <ul>
 <li>Changed APIs for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.Table.html"><code>Table</code></a> to return <code>Table</code> instead of <code>&amp;Table</code> to allow
 methods to be chained. This makes worksheet Table usage easier during
@@ -35098,7 +35111,7 @@ with large multi-worksheet files.</li>
 <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.TableColumn.html#method.set_format"><code>TableColumn::set_format()</code></a> and <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.TableColumn.html#method.set_header_format"><code>TableColumn::set_header_format()</code></a> methods.</li>
 </ul>
 <h2 id="0420---2023-07-11"><a class="header" href="#0420---2023-07-11">[0.42.0] - 2023-07-11</a></h2>
-<h3 id="changed-8"><a class="header" href="#changed-8">Changed</a></h3>
+<h3 id="changed-9"><a class="header" href="#changed-9">Changed</a></h3>
 <ul>
 <li>
 <p>Made the <code>chrono</code> feature optionally off instead of optionally on. The
@@ -35367,7 +35380,7 @@ example in the user guide.</p>
 data writing functions and some of the enums and secondary structs. This will
 require code changes from all current users but will allow more consistent
 APIs in future releases. Nevertheless, I apologize for this level of change.</p>
-<h3 id="changed-9"><a class="header" href="#changed-9">Changed</a></h3>
+<h3 id="changed-10"><a class="header" href="#changed-10">Changed</a></h3>
 <ul>
 <li>
 <p>The following worksheet functions have changed names to reflect their
@@ -35461,7 +35474,7 @@ an image, moves when the cells underneath it are moved, resized or deleted.</li>
 Creation Date. For more details see <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/struct.DocProperties.html"><code>DocProperties</code></a> and
 <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.set_properties"><code>workbook::set_properties()</code></a>.</li>
 </ul>
-<h3 id="changed-10"><a class="header" href="#changed-10">Changed</a></h3>
+<h3 id="changed-11"><a class="header" href="#changed-11">Changed</a></h3>
 <ul>
 <li>Change date/time parameters to references in <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.write_datetime"><code>Worksheet::write_datetime()</code></a>,
 <code>worksheet.write_date()</code> and <code>worksheet.write_time()</code> for consistency.</li>
@@ -35472,7 +35485,7 @@ Creation Date. For more details see <a href="https://docs.rs/rust_xlsxwriter/lat
 <li>Improved fitting algorithm for <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/worksheet/struct.Worksheet.html#method.autofit"><code>Worksheet::autofit()</code></a>. See also the
 <a href="https://rustxlsxwriter.github.io/examples/autofit.html">app_autofit</a> sample application.</li>
 </ul>
-<h3 id="changed-11"><a class="header" href="#changed-11">Changed</a></h3>
+<h3 id="changed-12"><a class="header" href="#changed-12">Changed</a></h3>
 <ul>
 <li>The <code>worksheet.set_autofit()</code> method has been renamed to <code>worksheet.autofit()</code>
 for consistency with the other language versions of this library.</li>
@@ -35564,7 +35577,7 @@ The <code>workbook.save_to_path()</code> method has been removed. See <a href="h
 </ul>
 <p>See also the <a href="https://rustxlsxwriter.github.io/examples/hyperlinks.html">hyperlinks example</a> in the user guide.</p>
 <h2 id="0121---2022-11-09"><a class="header" href="#0121---2022-11-09">[0.12.1] - 2022-11-09</a></h2>
-<h3 id="changed-12"><a class="header" href="#changed-12">Changed</a></h3>
+<h3 id="changed-13"><a class="header" href="#changed-13">Changed</a></h3>
 <ul>
 <li>
 <p>Dependency changes to make WASM compilation easier:</p>
@@ -35612,7 +35625,7 @@ worksheets. See also the <a href="https://rustxlsxwriter.github.io/examples/pane
 <p><strong>Note, this version contains a major backward incompatible API change where it
 restructures the Workbook constructor/destructor sequence and introduces a
 <code>save()</code> method to replace <code>close()</code>.</strong></p>
-<h3 id="changed-13"><a class="header" href="#changed-13">Changed</a></h3>
+<h3 id="changed-14"><a class="header" href="#changed-14">Changed</a></h3>
 <ul>
 <li>The <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.new"><code>Workbook::new()</code></a> method no longer takes a filename. Instead the naming
 of the file has move to a <a href="https://docs.rs/rust_xlsxwriter/latest/rust_xlsxwriter/workbook/struct.Workbook.html#method.save"><code>Workbook::save()</code></a> method which replaces
